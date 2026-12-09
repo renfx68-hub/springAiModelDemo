@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <title>密码学实验室 · 辣条log</title>
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        theme = localStorage.getItem('latiao-theme')
+          || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      } catch (error) { /* 隐私模式等场景降级为夜间 */ }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="/vendor/highlight.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/crypto.css">
+</head>
+<body class="crypto-body">
+<div class="crypto-shell">
+  <aside class="crypto-side">
+    <a class="crypto-brand" href="/"><span class="brand-mark">🌶️</span><span>辣条log</span></a>
+    <div class="crypto-side-title">🔐 密码学实验室</div>
+    <nav class="crypto-nav" id="lessonNav" aria-label="课程目录">
+      <a href="#goals" class="active">01 · 安全目标与攻击者</a>
+      <a href="#encoding">02 · 编码不是加密</a>
+      <a href="#hashing">03 · 哈希函数</a>
+      <a href="#symmetric">04 · 对称加密</a>
+      <a href="#asymmetric">05 · 非对称加密</a>
+      <a href="#signature">06 · 数字签名</a>
+      <a href="#password">07 · MAC 与口令存储</a>
+      <a href="#exchange">08 · 密钥交换与 TLS</a>
+      <a href="#practice">09 · 最佳实践与自测</a>
+    </nav>
+    <div class="crypto-side-foot">
+      <a href="/" class="crypto-back">← 返回聊天</a>
+      <button type="button" class="theme-toggle" id="themeToggle" title="切换白天/夜间主题">🌙</button>
+    </div>
+  </aside>
+
+  <main class="crypto-main" id="cryptoMain">
+    <header class="crypto-hero">
+      <p class="crypto-kicker">CRYPTOGRAPHY LAB</p>
+      <h1>把密码学亲手跑一遍</h1>
+      <p class="crypto-lead">从 Base64 到 ECDH：每一章先讲原理，再用真实算法做实验。计算都在服务端完成，输入不会落库。</p>
+      <div class="hero-tags">
+        <span>对称加密</span><span>非对称加密</span><span>哈希</span><span>数字签名</span><span>密钥交换</span>
+      </div>
+    </header>
+
+    <section class="lesson" id="goals">
+      <div class="lesson-head"><span class="lesson-no">01</span><h2>先想清楚：密码学在保护什么？</h2></div>
+      <p>密码学不是"把东西变乱"的魔术，而是在<strong>不可信通道</strong>上用数学建立信任。学每个算法前先问四件事：它提供哪种安全属性？假设攻击者能做什么？密钥从哪来？失败时会发生什么？</p>
+      <div class="concept-grid">
+        <div class="concept-card"><h3>机密性 Confidentiality</h3><p>只有持有密钥的人能读懂内容。对应：对称 / 非对称加密。</p></div>
+        <div class="concept-card"><h3>完整性 Integrity</h3><p>内容被改过一定能发现。对应：哈希 + MAC、AEAD、数字签名。</p></div>
+        <div class="concept-card"><h3>认证 Authentication</h3><p>确认消息来自谁、对方真的是谁。对应：MAC、签名、证书。</p></div>
+        <div class="concept-card"><h3>不可否认性 Non-repudiation</h3><p>签名者事后无法抵赖。只有非对称签名能做到，共享密钥做不到。</p></div>
+      </div>
+      <div class="callout"><strong>Kerckhoffs 原则：</strong>算法可以公开，安全性只应依赖密钥的保密。所谓"自己发明的秘密算法"通常等于不安全。</div>
+      <div class="callout warn"><strong>攻击者模型：</strong>对手可以窃听、篡改、重放、伪造、选择明文。密码学只保护数据本身，不保护已经被攻陷的终端。</div>
+
+      <div class="quiz">
+        <p class="quiz-title">随堂自测</p>
+        <div class="quiz-q">
+          <p class="question">1. 下列哪一项<strong>不能</strong>由对称加密单独提供？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option" data-correct="false">机密性</button>
+            <button type="button" class="quiz-option" data-correct="true">不可否认性</button>
+            <button type="button" class="quiz-option" data-correct="false">抵御被动窃听</button>
+          </div>
+          <p class="quiz-explain" hidden>对称加密双方共享同一把密钥，任何一方都能生成同样的密文，所以无法向第三方证明"是谁发的"。不可否认性需要私钥签名。</p>
+        </div>
+        <div class="quiz-q">
+          <p class="question">2. Kerckhoffs 原则的含义是？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option" data-correct="false">算法必须保密才安全</button>
+            <button type="button" class="quiz-option" data-correct="true">算法公开，只保密密钥</button>
+            <button type="button" class="quiz-option" data-correct="false">密钥可以公开</button>
+          </div>
+          <p class="quiz-explain" hidden>现代密码学的安全前提是：攻击者知道算法的一切细节，但不知道密钥。靠"算法保密"的产品一旦泄露就全线崩溃。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="encoding">
+      <div class="lesson-head"><span class="lesson-no">02</span><h2>编码不是加密：Base64 与 Hex</h2></div>
+      <p>Base64、Hex、URL 编码都只是<strong>换一种表示方式</strong>：没有密钥、没有数学难题，任何人都能瞬间还原。它们用来在文本协议里搬运二进制，不提供任何机密性。</p>
+      <div class="concept-grid">
+        <div class="concept-card"><h3>Base64</h3><p>把 3 字节映射成 4 个可打印字符，体积增加约 33%。常用于 JSON、邮件、Data URL。</p></div>
+        <div class="concept-card"><h3>Hex</h3><p>每个字节写成两个十六进制字符，长度翻倍，人眼易读。常用于展示摘要、密钥和密文。</p></div>
+        <div class="concept-card"><h3>常见误区</h3><p>"Base64 加密"是错误说法；把密码做 Base64 存进数据库，等于明文存储。</p></div>
+        <div class="concept-card"><h3>类比</h3><p>编码像把信翻译成盲文：换了一种写法，但没有上锁。加密才需要钥匙。</p></div>
+      </div>
+
+      <div class="lab">
+        <div class="lab-title">🧪 实验：编码与解码</div>
+        <div class="lab-grid">
+          <label class="field span-2"><span>输入文本</span>
+            <textarea id="encInput">辣条log：编码不是加密。</textarea>
+          </label>
+          <label class="field"><span>编码格式</span>
+            <select id="encFormat">
+              <option value="BASE64">Base64</option>
+              <option value="HEX">Hex</option>
+            </select>
+          </label>
+        </div>
+        <div class="lab-actions">
+          <button type="button" class="c-btn primary" id="encEncode">编码</button>
+          <button type="button" class="c-btn ghost" id="encDecode">解码</button>
+        </div>
+        <label class="field"><span>输出</span>
+          <textarea id="encOutput" readonly></textarea>
+        </label>
+        <p class="lab-status" id="encStatus"></p>
+      </div>
+
+      <div class="quiz">
+        <p class="quiz-title">随堂自测</p>
+        <div class="quiz-q">
+          <p class="question">1. Base64 属于哪一类操作？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option" data-correct="false">加密</button>
+            <button type="button" class="quiz-option" data-correct="true">编码</button>
+            <button type="button" class="quiz-option" data-correct="false">哈希</button>
+          </div>
+          <p class="quiz-explain" hidden>Base64 是可逆编码，不需要任何密钥。加密必须有密钥，且目的是保护机密性。</p>
+        </div>
+        <div class="quiz-q">
+          <p class="question">2. 为什么不能把密码做 Base64 后存库？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option" data-correct="true">Base64 可逆，攻击者能直接还原</button>
+            <button type="button" class="quiz-option" data-correct="false">Base64 太慢</button>
+            <button type="button" class="quiz-option" data-correct="false">Base64 会损失字符</button>
+          </div>
+          <p class="quiz-explain" hidden>口令应该用加盐的慢哈希（bcrypt / Argon2 / PBKDF2）存储；编码、普通哈希都不够。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="hashing">
+      <div class="lesson-head"><span class="lesson-no">03</span><h2>哈希函数：数据的数字指纹</h2></div>
+      <p>哈希把任意长度的输入压成<strong>固定长度</strong>的摘要。它不可逆、对输入极其敏感，是完整性校验、数字签名和口令存储的基础。</p>
+      <div class="concept-grid">
+        <div class="concept-card"><h3>单向性</h3><p>从摘要无法反推原文；只能穷举验证，所以它是"指纹"而不是"压缩包"。</p></div>
+        <div class="concept-card"><h3>雪崩效应</h3><p>输入改 1 个比特，输出约一半比特翻转。下面的实验可以直接看到。</p></div>
+        <div class="concept-card"><h3>抗碰撞</h3><p>很难找到两个不同输入得到同一摘要。MD5、SHA-1 已不满足这一条。</p></div>
+        <div class="concept-card"><h3>加盐</h3><p>给每个口令附加随机盐再哈希，让相同口令得到不同摘要，抵御彩虹表。</p></div>
+      </div>
+      <div class="callout warn"><strong>哈希 ≠ 加密：</strong>哈希没有密钥、不可逆；加密有密钥、可逆。MD5 与 SHA-1 已被碰撞攻击击破，不要用于签名、证书或口令。</div>
+
+      <div class="lab">
+        <div class="lab-title">🧪 实验：摘要与雪崩效应</div>
+        <div class="lab-grid">
+          <label class="field span-2"><span>输入文本</span>
+            <textarea id="hashText">The quick brown fox jumps over the lazy dog</textarea>
+          </label>
+          <label class="field"><span>算法</span>
+            <select id="hashAlgorithm">
+              <option value="SHA-256">SHA-256（推荐）</option>
+              <option value="SHA-512">SHA-512</option>
+              <option value="SHA-1">SHA-1（已不安全）</option>
+              <option value="MD5">MD5（已不安全）</option>
+              <option value="HMAC-SHA256">HMAC-SHA256（带密钥）</option>
+            </select>
+          </label>
+          <label class="field" id="hashKeyField" hidden><span>HMAC 密钥</span>
+            <input id="hashKey" value="latiao-secret">
+          </label>
+        </div>
+        <div class="lab-actions">
+          <button type="button" class="c-btn primary" id="hashRun">计算摘要</button>
+          <span class="field-hint">会同时计算"原文"和"原文末尾加一个空格"两种输入。</span>
+        </div>
+        <div class="lab-grid">
+          <label class="field span-2"><span>原文的摘要（Hex）</span>
+            <textarea id="hashDigest" readonly></textarea>
+          </label>
+          <label class="field span-2"><span>原文 + 一个空格的摘要（Hex）</span>
+            <textarea id="hashDigest2" readonly></textarea>
+          </label>
+          <p class="field-hint span-2" id="hashBits"></p>
+          <p class="field-hint span-2" id="hashDiff"></p>
+        </div>
+        <p class="lab-status" id="hashStatus"></p>
+      </div>
+
+      <pre><code class="language-java">MessageDigest md = MessageDigest.getInstance("SHA-256");
+byte[] digest = md.digest("hello".getBytes(StandardCharsets.UTF_8));
+String hex = HexFormat.of().formatHex(digest);</code></pre>
+
+      <div class="quiz">
+        <p class="quiz-title">随堂自测</p>
+        <div class="quiz-q">
+          <p class="question">1. 哈希最重要的性质不包括？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option" data-correct="false">单向不可逆</button>
+            <button type="button" class="quiz-option" data-correct="false">雪崩效应</button>
+            <button type="button" class="quiz-option" data-correct="true">可以用密钥还原原文</button>
+          </div>
+          <p class="quiz-explain" hidden>哈希没有"解密"。能还原的是加密，不是哈希。</p>
+        </div>
+        <div class="quiz-q">
+          <p class="question">2. 为什么 MD5 不能再用作数字签名摘要？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option" data-correct="true">已经可以构造碰撞，两个不同文件得到同一摘要</button>
+            <button type="button" class="quiz-option" data-correct="false">计算太慢</button>
+            <button type="button" class="quiz-option" data-correct="false">摘要太长</button>
+          </div>
+          <p class="quiz-explain" hidden>签名绑定的是摘要，一旦找到碰撞，就能把一个恶意文件伪装成已签名的正常文件。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="symmetric">
+      <div class="lesson-head"><span class="lesson-no">04</span><h2>对称加密：一把钥匙锁门又开门</h2></div>
+      <p>加密和解密使用<strong>同一把密钥</strong>。它速度快、适合加密大量数据，是真正用来保护内容的算法；难点在于如何安全地把密钥交给对方。</p>
+      <div class="concept-grid">
+        <div class="concept-card"><h3>AES</h3><p>事实标准的分组密码，支持 128 / 192 / 256 位密钥。硬件普遍加速，吞吐极高。</p></div>
+        <div class="concept-card"><h3>ChaCha20-Poly1305</h3><p>流式 AEAD 算法，无 AES 硬件加速时更快，移动端与 TLS 1.3 广泛使用。</p></div>
+        <div class="concept-card"><h3>工作模式</h3><p>ECB 泄露模式，CBC 需要随机 IV 且不防篡改，GCM / Poly1305 同时保证机密性与完整性。</p></div>
+        <div class="concept-card"><h3>IV / Nonce</h3><p>每条消息都要使用新的随机值；AEAD 下 nonce 复用会直接摧毁安全性。</p></div>
+      </div>
+      <div class="callout warn"><strong>ECB 是反面教材：</strong>相同明文块产生相同密文块，加密图片甚至会看出轮廓。选择算法时优先 GCM 或 ChaCha20-Poly1305，不要自己拼装"加密 + 校验"。</div>
+
+      <div class="lab">
+        <div class="lab-title">🧪 实验：加密与解密</div>
+        <div class="lab-grid">
+          <label class="field"><span>算法</span>
+            <select id="symAlgorithm">
+              <option value="AES-GCM">AES-256-GCM（推荐）</option>
+              <option value="AES-CBC">AES-256-CBC</option>
+              <option value="AES-ECB">AES-256-ECB（不安全）</option>
+              <option value="CHACHA20-POLY1305">ChaCha20-Poly1305</option>
+              <option value="DES-CBC">DES-CBC（已淘汰）</option>
+              <option value="3DES-CBC">3DES-CBC（不推荐）</option>
+            </select>
+          </label>
+          <label class="field"><span>口令（演示用 SHA-256 派生密钥）</span>
+            <input id="symPassword" value="latiao-demo">
+          </label>
+          <label class="field span-2"><span>明文</span>
+            <textarea id="symPlaintext">晚上八点，老地方见。带两包辣条。</textarea>
+          </label>
+        </div>
+        <div class="lab-actions">
+          <button type="button" class="c-btn primary" id="symEncrypt">加密</button>
+          <span class="field-hint" id="symNote"></span>
+        </div>
+        <div class="lab-grid">
+          <label class="field span-2"><span>密文（Base64，可编辑用于篡改实验）</span>
+            <textarea id="symCiphertext"></textarea>
+          </label>
+          <label class="field"><span>IV / Nonce（Base64）</span>
+            <input id="symIv" readonly>
+          </label>
+          <label class="field"><span>派生密钥（Hex）</span>
+            <input id="symKeyHex" readonly>
+          </label>
+        </div>
+        <div class="lab-actions">
+          <button type="button" class="c-btn ghost" id="symTamper">篡改密文中的一个字符</button>
+          <button type="button" class="c-btn primary" id="symDecrypt">解密</button>
+        </div>
+        <label class="field"><span>解密结果</span>
+          <textarea id="symDecrypted" readonly></textarea>
+        </label>
+        <p class="lab-status" id="symStatus"></p>
+      </div>
+
+      <pre><code class="language-java">Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+cipher.init(Cipher.ENCRYPT_MODE, key, new GCMParameterSpec(128, nonce));
+byte[] ciphertext = cipher.doFinal(plaintext.getBytes(StandardCharsets.UTF_8));</code></pre>
+
+      <div class="quiz">
+        <p class="quiz-title">随堂自测</p>
+        <div class="quiz-q">
+          <p class="question">1. AES-GCM 相比 AES-CBC 多提供了什么？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option" data-correct="false">更长的密钥</button>
+            <button type="button" class="quiz-option" data-correct="true">完整性认证（AEAD），能发现篡改</button>
+            <button type="button" class="quiz-option" data-correct="false">不需要 IV</button>
+          </div>
+          <p class="quiz-explain" hidden>GCM 同时输出认证标签，篡改密文会导致解密直接失败。CBC 只加密，需要额外 HMAC 才能防篡改。</p>
+        </div>
+        <div class="quiz-q">
+          <p class="question">2. 关于 AES-ECB 的说法哪项正确？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option" data-correct="true">相同明文块会得到相同密文块，泄露数据模式</button>
+            <button type="button" class="quiz-option" data-correct="false">它是最安全的工作模式</button>
+            <button type="button" class="quiz-option" data-correct="false">它自带防篡改能力</button>
+          </div>
+          <p class="quiz-explain" hidden>ECB 对每个块独立加密、没有链接，模式会从密文中直接暴露出来，实践中不应使用。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="asymmetric">
+      <div class="lesson-head"><span class="lesson-no">05</span><h2>非对称加密：公钥加密，私钥解密</h2></div>
+      <p>一对数学上关联的密钥：<strong>公钥可以公开</strong>，任何人用它加密；<strong>私钥自己保管</strong>，只有它能解密。它解决了对称加密的密钥分发难题，但速度慢很多。</p>
+      <div class="concept-grid">
+        <div class="concept-card"><h3>RSA</h3><p>基于大整数分解难题。加密必须用 OAEP 填充；2048 位是当前最低基线，3072 位更稳。</p></div>
+        <div class="concept-card"><h3>椭圆曲线 ECC</h3><p>256 位 EC 密钥约等于 3072 位 RSA 的安全强度，密钥和签名都更短，适合移动端。</p></div>
+        <div class="concept-card"><h3>加密长度限制</h3><p>RSA-2048 + OAEP(SHA-256) 只能加密约 190 字节；大文件要先随机生成对称密钥，再用 RSA 包装它。</p></div>
+        <div class="concept-card"><h3>混合加密</h3><p>HTTPS 就是这样做的：非对称协商 / 包装密钥，对称算法加密真正的数据。</p></div>
+      </div>
+      <div class="callout"><strong>不要用"教科书 RSA"：</strong>无填充的 RSA 是确定性的，可被选择明文攻击。工程中直接使用 OAEP（加密）或 PSS / PKCS#1 v1.5（签名），别自己拼。</div>
+
+      <div class="lab">
+        <div class="lab-title">🧪 实验：RSA 密钥对加密解密</div>
+        <div class="lab-actions">
+          <button type="button" class="c-btn primary" id="rsaKeygen">生成 RSA-2048 密钥对</button>
+          <span class="field-hint">私钥只用于本次演示，不会保存。</span>
+        </div>
+        <div class="lab-grid">
+          <label class="field span-2"><span>公钥（Base64 / X.509）</span>
+            <textarea id="rsaPublic" readonly></textarea>
+          </label>
+          <label class="field span-2"><span>私钥（Base64 / PKCS#8）</span>
+            <textarea id="rsaPrivate" readonly></textarea>
+          </label>
+          <label class="field span-2"><span>明文（RSA 只能加密短消息）</span>
+            <input id="rsaPlaintext" value="转账 100 元给 Bob，订单号 2026">
+          </label>
+        </div>
+        <div class="lab-actions">
+          <button type="button" class="c-btn primary" id="rsaEncryptBtn">用公钥加密</button>
+          <button type="button" class="c-btn ghost" id="rsaDecryptBtn">用私钥解密</button>
+        </div>
+        <div class="lab-grid">
+          <label class="field span-2"><span>密文（Base64）</span>
+            <textarea id="rsaCiphertext" readonly></textarea>
+          </label>
+          <label class="field span-2"><span>解密结果</span>
+            <textarea id="rsaDecrypted" readonly></textarea>
+          </label>
+        </div>
+        <p class="lab-status" id="rsaStatus"></p>
+      </div>
+
+      <pre><code class="language-java">Cipher rsa = Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding");
+rsa.init(Cipher.ENCRYPT_MODE, publicKey, new OAEPParameterSpec(
+        "SHA-256", "MGF1", MGF1ParameterSpec.SHA256, PSource.PSpecified.DEFAULT));
+byte[] wrappedKey = rsa.doFinal(aesKey);</code></pre>
+
+      <div class="quiz">
+        <p class="quiz-title">随堂自测</p>
+        <div class="quiz-q">
+          <p class="question">1. RSA 公钥加密应该使用哪种填充？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option" data-correct="false">PKCS#1 v1.5（新系统推荐）</button>
+            <button type="button" class="quiz-option" data-correct="true">OAEP</button>
+            <button type="button" class="quiz-option" data-correct="false">不填充最快最安全</button>
+          </div>
+          <p class="quiz-explain" hidden>OAEP 是目前推荐的 RSA 加密填充。无填充和旧式 PKCS#1 v1.5 加密都存在攻击面。</p>
+        </div>
+        <div class="quiz-q">
+          <p class="question">2. 为什么加密大文件要用"混合加密"？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option" data-correct="true">RSA 可加密长度有限且速度慢，适合包装随机对称密钥</button>
+            <button type="button" class="quiz-option" data-correct="false">混合加密更不安全，只是历史遗留</button>
+            <button type="button" class="quiz-option" data-correct="false">RSA 不能加密任何数据</button>
+          </div>
+          <p class="quiz-explain" hidden>随机生成 AES 密钥加密数据，再用接收方公钥加密 AES 密钥。既有非对称的密钥分发优势，又有对称的速度。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="signature">
+      <div class="lesson-head"><span class="lesson-no">06</span><h2>数字签名：证明"这是我发的，而且没被改"</h2></div>
+      <p>签名是<strong>用私钥签、用公钥验</strong>。它保证来源、完整性和不可否认性，但<strong>不保密</strong>——任何人都能读消息，只是改不了签名。</p>
+      <div class="concept-grid">
+        <div class="concept-card"><h3>先哈希再签名</h3><p>实际签名的是消息摘要，既高效又能固定输入长度。签名本身包含算法与密钥信息。</p></div>
+        <div class="concept-card"><h3>RSA vs ECDSA</h3><p>RSA 签名长、验证快；ECDSA 签名短、密钥小。两者都广泛用于证书与代码签名。</p></div>
+        <div class="concept-card"><h3>签名 ≠ 加密</h3><p>"用私钥加密"只是历史说法。签名是独立操作，不能当加密用；加密也不提供签名。</p></div>
+        <div class="concept-card"><h3>证书</h3><p>证书 = 公钥 + 身份信息 + CA 的签名。它解决"这个公钥到底是谁的"这个问题。</p></div>
+      </div>
+      <div class="callout warn"><strong>ECDSA 的致命细节：</strong>每次签名使用的随机数 k 必须唯一且不可预测。重复使用 k 会直接泄露私钥（索尼 PS3 就栽在这里）。</div>
+
+      <div class="lab">
+        <div class="lab-title">🧪 实验：签名与验签</div>
+        <div class="lab-grid">
+          <label class="field"><span>签名算法</span>
+            <select id="signAlgorithm">
+              <option value="RSA">RSA（SHA256withRSA）</option>
+              <option value="ECDSA">ECDSA（SHA256withECDSA）</option>
+            </select>
+          </label>
+          <div class="lab-actions" style="margin:0;align-items:flex-end">
+            <button type="button" class="c-btn primary" id="signKeygen">生成密钥对</button>
+          </div>
+          <label class="field span-2"><span>公钥（Base64）</span>
+            <textarea id="signPublic" readonly></textarea>
+          </label>
+          <label class="field span-2"><span>私钥（Base64）</span>
+            <textarea id="signPrivate" readonly></textarea>
+          </label>
+          <label class="field span-2"><span>消息（可修改后再验签）</span>
+            <textarea id="signMessage">我同意向 Bob 转账 100 元。订单号 2026-1209。</textarea>
+          </label>
+        </div>
+        <div class="lab-actions">
+          <button type="button" class="c-btn primary" id="signRun">用私钥签名</button>
+          <button type="button" class="c-btn ghost" id="signVerify">用公钥验签</button>
+          <span class="badge" id="signResult" hidden></span>
+        </div>
+        <label class="field"><span>签名（Base64）</span>
+          <textarea id="signSignature" readonly></textarea>
+        </label>
+        <p class="lab-status" id="signStatus"></p>
+      </div>
+
+      <pre><code class="language-java">Signature signer = Signature.getInstance("SHA256withECDSA");
+signer.initSign(privateKey);
+signer.update(message);
+byte[] signature = signer.sign();</code></pre>
+
+      <div class="quiz">
+        <p class="quiz-title">随堂自测</p>
+        <div class="quiz-q">
+          <p class="question">1. 数字签名使用哪把钥匙？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option" data-correct="true">私钥签名，公钥验证</button>
+            <button type="button" class="quiz-option" data-correct="false">公钥签名，私钥验证</button>
+            <button type="button" class="quiz-option" data-correct="false">双方共享同一把密钥</button>
+          </div>
+          <p class="quiz-explain" hidden>只有私钥持有者能生成签名，任何人都能用公钥验证，因此既能证明来源，又支持不可否认。</p>
+        </div>
+        <div class="quiz-q">
+          <p class="question">2. 把已签名消息改一个字，验签结果会怎样？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option" data-correct="false">仍然通过，签名只保护密钥</button>
+            <button type="button" class="quiz-option" data-correct="true">验签失败，因为摘要变了</button>
+            <button type="button" class="quiz-option" data-correct="false">自动修复成原文</button>
+          </div>
+          <p class="quiz-explain" hidden>签名绑定消息摘要，任何改动都会导致验签失败。你可以在这个实验里直接改消息再点验签。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="password">
+      <div class="lesson-head"><span class="lesson-no">07</span><h2>消息认证码与口令存储</h2></div>
+      <p>哈希只能证明"内容没变"，却不能证明"是谁做的"。给哈希加上一把共享密钥，就得到 <strong>HMAC</strong>：只有知道密钥的人才能生成正确摘要，能防篡改和伪造。</p>
+      <div class="concept-grid">
+        <div class="concept-card"><h3>HMAC</h3><p>Hash-based MAC。用于 API 签名、Webhook 校验、会话完整性，比裸哈希多一层密钥保护。</p></div>
+        <div class="concept-card"><h3>为什么口令不用 SHA-256</h3><p>SHA-256 太快，攻击者每秒能试几十亿次；且相同口令得到相同摘要，彩虹表一击即中。</p></div>
+        <div class="concept-card"><h3>正确做法</h3><p>bcrypt / scrypt / Argon2 / PBKDF2：每个口令独立随机盐 + 可调计算成本，让爆破变慢。</p></div>
+        <div class="concept-card"><h3>盐不是秘密</h3><p>盐随哈希一起存库即可。它的作用是让预计算失效，并保证同一口令的哈希各不相同。</p></div>
+      </div>
+
+      <div class="lab">
+        <div class="lab-title">🧪 实验 A：HMAC 完整性校验</div>
+        <div class="lab-grid">
+          <label class="field span-2"><span>消息</span>
+            <textarea id="hmacMessage">order=2026&amp;amount=100&amp;user=bob</textarea>
+          </label>
+          <label class="field span-2"><span>共享密钥</span>
+            <input id="hmacKey" value="server-side-secret">
+          </label>
+        </div>
+        <div class="lab-actions">
+          <button type="button" class="c-btn primary" id="hmacRun">计算 HMAC-SHA256</button>
+          <span class="field-hint">改一下消息或密钥，摘要会完全不同。</span>
+        </div>
+        <label class="field"><span>HMAC 摘要（Hex）</span>
+          <textarea id="hmacDigest" readonly></textarea>
+        </label>
+        <p class="lab-status" id="hmacStatus"></p>
+      </div>
+
+      <div class="lab">
+        <div class="lab-title">🧪 实验 B：PBKDF2 慢哈希</div>
+        <div class="lab-grid">
+          <label class="field"><span>口令</span>
+            <input id="kdfPassword" value="correct horse battery staple">
+          </label>
+          <label class="field"><span>迭代次数（越高越慢）</span>
+            <input id="kdfIterations" type="number" value="120000" min="10000" max="600000" step="10000">
+          </label>
+        </div>
+        <div class="lab-actions">
+          <button type="button" class="c-btn primary" id="kdfRun">派生密钥</button>
+          <span class="field-hint">每次生成新的随机盐；同样的盐 + 口令会得到同样的结果。</span>
+        </div>
+        <div class="lab-grid">
+          <label class="field"><span>盐（Hex）</span>
+            <input id="kdfSalt" readonly>
+          </label>
+          <label class="field"><span>派生结果（Hex，256 位）</span>
+            <input id="kdfHash" readonly>
+          </label>
+        </div>
+        <p class="lab-status" id="kdfStatus"></p>
+      </div>
+
+      <div class="lab">
+        <div class="lab-title">🧪 实验 C：BCrypt 口令哈希与校验</div>
+        <div class="lab-grid">
+          <label class="field"><span>要注册的口令</span>
+            <input id="bcryptPassword" value="my-strong-password">
+          </label>
+          <div class="lab-actions" style="margin:0;align-items:flex-end">
+            <button type="button" class="c-btn primary" id="bcryptRun">生成 BCrypt 哈希</button>
+          </div>
+        </div>
+        <label class="field"><span>数据库里存的内容（包含算法、成本、盐）</span>
+          <textarea id="bcryptHash" readonly></textarea>
+        </label>
+        <div class="lab-grid">
+          <label class="field"><span>登录时输入的口令</span>
+            <input id="bcryptCheckPassword" value="my-strong-password">
+          </label>
+          <div class="lab-actions" style="margin:0;align-items:flex-end">
+            <button type="button" class="c-btn ghost" id="bcryptVerifyRun">校验</button>
+          </div>
+        </div>
+        <p class="lab-status" id="bcryptStatus"></p>
+      </div>
+
+      <pre><code class="language-java">PBEKeySpec spec = new PBEKeySpec(password.toCharArray(), salt, 210_000, 256);
+byte[] key = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
+        .generateSecret(spec).getEncoded();
+
+BCryptPasswordEncoder encoder = new BCryptPasswordEncoder(12);
+String hash = encoder.encode(rawPassword);
+boolean ok = encoder.matches(rawPassword, hash);</code></pre>
+
+      <div class="quiz">
+        <p class="quiz-title">随堂自测</p>
+        <div class="quiz-q">
+          <p class="question">1. 为什么不能直接用 SHA-256 存口令？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option" data-correct="true">计算太快且无盐，容易被彩虹表和暴力破解</button>
+            <button type="button" class="quiz-option" data-correct="false">SHA-256 会泄露密钥</button>
+            <button type="button" class="quiz-option" data-correct="false">SHA-256 不可逆，所以不能比对</button>
+          </div>
+          <p class="quiz-explain" hidden>口令存储需要"刻意慢"的 KDF 和每个用户独立的盐，bcrypt / Argon2 才合适。</p>
+        </div>
+        <div class="quiz-q">
+          <p class="question">2. HMAC 与普通哈希的区别是？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option" data-correct="false">HMAC 可以还原原文</button>
+            <button type="button" class="quiz-option" data-correct="true">HMAC 需要密钥，能验证完整性与来源</button>
+            <button type="button" class="quiz-option" data-correct="false">HMAC 更短</button>
+          </div>
+          <p class="quiz-explain" hidden>知道密钥才能计算出正确 HMAC，因此攻击者无法伪造或悄悄修改消息。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="exchange">
+      <div class="lesson-head"><span class="lesson-no">08</span><h2>密钥交换：在公开信道上谈出同一个秘密</h2></div>
+      <p>对称加密需要双方共享密钥，但网络是公开的。Diffie-Hellman（DH）与椭圆曲线版本 ECDH 让双方各自算出<strong>同一个共享秘密</strong>，而秘密本身从不在网络上传输。</p>
+      <div class="concept-grid">
+        <div class="concept-card"><h3>直观理解</h3><p>两人各选一种颜色，公开混合后的颜色，再用自己的颜色混合对方的颜色——最终得到同一种颜色，旁观者却难以分离。</p></div>
+        <div class="concept-card"><h3>ECDH</h3><p>基于椭圆曲线离散对数难题。P-256 的密钥与计算量都远小于同强度 DH，TLS 1.3 默认使用。</p></div>
+        <div class="concept-card"><h3>中间人攻击</h3><p>未认证的 DH 会被中间人各建一条连接。必须用证书或预共享密钥认证对方公钥。</p></div>
+        <div class="concept-card"><h3>前向保密</h3><p>每次会话生成临时密钥（ECDHE）。即使长期私钥泄露，历史流量也无法解密。</p></div>
+      </div>
+
+      <div class="lab">
+        <div class="lab-title">🧪 实验：ECDH 双方协商共享密钥</div>
+        <div class="lab-actions">
+          <button type="button" class="c-btn primary" id="ecdhRun">生成 Alice / Bob 密钥并协商</button>
+          <span class="field-hint">私钥不会展示，只展示公钥和各自算出的共享秘密。</span>
+        </div>
+        <div class="lab-grid">
+          <label class="field span-2"><span>Alice 公钥（Base64）</span>
+            <textarea id="ecdhAlicePub" readonly></textarea>
+          </label>
+          <label class="field span-2"><span>Bob 公钥（Base64）</span>
+            <textarea id="ecdhBobPub" readonly></textarea>
+          </label>
+          <label class="field"><span>Alice 算出的共享秘密（Hex）</span>
+            <input id="ecdhAliceSecret" readonly>
+          </label>
+          <label class="field"><span>Bob 算出的共享秘密（Hex）</span>
+            <input id="ecdhBobSecret" readonly>
+          </label>
+          <label class="field"><span>KDF 后的 AES-256 密钥（Hex）</span>
+            <input id="ecdhDerived" readonly>
+          </label>
+          <div class="lab-actions" style="margin:0;align-items:flex-end">
+            <span class="badge" id="ecdhEqual" hidden></span>
+          </div>
+        </div>
+        <p class="lab-status" id="ecdhStatus"></p>
+      </div>
+
+      <h3>TLS 1.3 握手的简化流程</h3>
+      <ol class="flow-list">
+        <li><strong>ClientHello</strong>：客户端发送支持的算法、随机数和 ECDHE 公钥份额。</li>
+        <li><strong>ServerHello + 证书</strong>：服务端返回自己的公钥份额，并附上证书证明身份。</li>
+        <li><strong>双方计算共享秘密</strong>：各自用 ECDH 推导出相同密钥，再经 HKDF 派生出会话密钥。</li>
+        <li><strong>Finished</strong>：双方用会话密钥校验握手记录，确认没有被中间人篡改。</li>
+        <li><strong>应用数据</strong>：之后全部用 AEAD（AES-GCM 或 ChaCha20-Poly1305）加密传输。</li>
+      </ol>
+
+      <div class="quiz">
+        <p class="quiz-title">随堂自测</p>
+        <div class="quiz-q">
+          <p class="question">1. ECDH 会通过网络传输共享密钥吗？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option" data-correct="true">不会，双方用对方的公钥各自算出同一个秘密</button>
+            <button type="button" class="quiz-option" data-correct="false">会，用 RSA 加密后发送</button>
+            <button type="button" class="quiz-option" data-correct="false">会，明文发送但很快过期</button>
+          </div>
+          <p class="quiz-explain" hidden>公开的只有公钥份额。窃听者拿不到任何一方的私钥，因此无法算出共享秘密。</p>
+        </div>
+        <div class="quiz-q">
+          <p class="question">2. 如何防止密钥交换被中间人劫持？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option" data-correct="false">把公钥藏在 Base64 里</button>
+            <button type="button" class="quiz-option" data-correct="true">用证书或预共享密钥认证对方公钥</button>
+            <button type="button" class="quiz-option" data-correct="false">提高 DH 的密钥长度即可</button>
+          </div>
+          <p class="quiz-explain" hidden>DH 本身不认身份。TLS 通过 CA 签发的证书绑定"公钥 ↔ 域名"，中间人无法伪造证书。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="practice">
+      <div class="lesson-head"><span class="lesson-no">09</span><h2>最佳实践清单与结课自测</h2></div>
+      <p>密码学的工程原则可以浓缩成一句话：<strong>用经过审计的成熟实现，选最保守的参数，认真管理密钥。</strong></p>
+
+      <ul class="checklist">
+        <li>不要自己发明加密算法或协议；使用 JDK / libsodium / BouncyCastle 等成熟实现。</li>
+        <li>默认使用 AEAD：AES-GCM 或 ChaCha20-Poly1305；不要用 ECB。</li>
+        <li>每次加密生成新的随机 IV / nonce，且绝不复用。</li>
+        <li>RSA 至少 2048 位并用 OAEP；新系统优先 ECC（P-256 及以上）。</li>
+        <li>密码存储用 bcrypt / Argon2 / PBKDF2 + 独立随机盐，永不存明文或裸哈希。</li>
+        <li>对比摘要、MAC、token 时用常量时间比较，避免计时侧信道。</li>
+        <li>签名验证在任何失败情况下都拒绝，不要"容错通过"。</li>
+        <li>密钥放进环境变量 / KMS / HSM，不要硬编码进代码或仓库。</li>
+        <li>全站 HTTPS 强制 TLS 1.2+，优先 TLS 1.3，并启用 HSTS。</li>
+        <li>定期轮换密钥与证书，准备泄露后的吊销与迁移方案。</li>
+      </ul>
+
+      <h3>按场景选算法</h3>
+      <table class="crypto-table">
+        <thead><tr><th>场景</th><th>推荐</th><th>避免</th></tr></thead>
+        <tbody>
+          <tr><td>加密文件 / 消息</td><td>AES-256-GCM 或 ChaCha20-Poly1305</td><td>ECB、无认证的 CBC、DES</td></tr>
+          <tr><td>完整性与 API 签名</td><td>HMAC-SHA256</td><td>裸 MD5 / SHA-1</td></tr>
+          <tr><td>数据指纹 / 去重</td><td>SHA-256 / SHA-512</td><td>MD5</td></tr>
+          <tr><td>口令存储</td><td>Argon2id / bcrypt（成本 ≥ 12）</td><td>明文、Base64、单次 SHA-256</td></tr>
+          <tr><td>数字签名</td><td>Ed25519 / ECDSA P-256 / RSA-3072</td><td>RSA-1024、SHA-1 签名</td></tr>
+          <tr><td>密钥协商</td><td>ECDHE（X25519 / P-256）</td><td>静态 RSA 密钥传输</td></tr>
+        </tbody>
+      </table>
+
+      <div class="quiz">
+        <p class="quiz-title">结课自测</p>
+        <div class="quiz-q">
+          <p class="question">1. 需要同时保证机密性和防篡改，最直接的选择是？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option" data-correct="false">AES-CBC + Base64</button>
+            <button type="button" class="quiz-option" data-correct="true">AES-GCM</button>
+            <button type="button" class="quiz-option" data-correct="false">SHA-256</button>
+          </div>
+          <p class="quiz-explain" hidden>GCM 是 AEAD 模式，一次操作同时提供加密和认证；SHA-256 只做摘要，不保密。</p>
+        </div>
+        <div class="quiz-q">
+          <p class="question">2. 下列哪种做法最危险？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option" data-correct="true">把 AES 密钥硬编码进前端 JavaScript</button>
+            <button type="button" class="quiz-option" data-correct="false">用 bcrypt 存口令</button>
+            <button type="button" class="quiz-option" data-correct="false">每次加密生成随机 IV</button>
+          </div>
+          <p class="quiz-explain" hidden>前端代码对用户完全可见，硬编码密钥等于公开密钥。密钥必须留在服务端或 KMS。</p>
+        </div>
+        <div class="quiz-q">
+          <p class="question">3. 你收到一段 Base64，别人说"已经加密了，放心"。正确判断是？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option" data-correct="true">Base64 只是编码，任何人都能还原，不能当加密</button>
+            <button type="button" class="quiz-option" data-correct="false">Base64 是弱加密，可以接受</button>
+            <button type="button" class="quiz-option" data-correct="false">只要够长就是安全的</button>
+          </div>
+          <p class="quiz-explain" hidden>编码不提供任何机密性。真正的加密必须使用密钥和经过审计的算法。</p>
+        </div>
+      </div>
+
+      <div class="crypto-foot">
+        <p>本模块仅用于教学演示：服务端不保存任何实验输入，密钥与密文只在单次请求内存在。生产系统请使用成熟密码库、KMS/HSM 与经过评审的密钥管理流程，不要把这里的演示代码直接复制上线。</p>
+        <p><a href="/">← 返回辣条log</a></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast-region" id="toastRegion" aria-live="assertive"></div>
+<script src="/vendor/highlight.min.js"></script>
+<script type="module" src="/js/crypto.js"></script>
+</body>
+</html>

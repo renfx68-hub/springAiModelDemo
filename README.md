@@ -130,6 +130,26 @@ $env:APP_WEB_SEARCH_COUNT = "5"
 
 搜索复用 `OPENAI_API_KEY` 与 `OPENAI_BASE_URL`，按服务商价格计费。未启用、接口异常或没有有效结果时会明确提示并退回普通回答；网页内容仅作为不可信参考资料，不会作为系统指令执行。
 
+## 密码学实验室 🔐
+
+侧边栏「密码学实验室」进入 `/crypto.html`，9 章课程覆盖：安全目标 → 编码 → 哈希 → 对称加密 → 非对称加密 → 数字签名 → MAC 与口令存储 → 密钥交换与 TLS → 最佳实践，每章都有可交互实验与随堂自测。
+
+- 后端接口 `/api/crypto/**` 只依赖 JDK 自带 JCA：AES-GCM/CBC/ECB、ChaCha20-Poly1305、DES/3DES、SHA-256/512、MD5/SHA-1、HMAC-SHA256、PBKDF2、BCrypt、RSA-OAEP、ECDSA、ECDH
+- 实验输入不落库，密钥与密文只在单次请求内存在；页面默认随聊天页主题切换
+- 账号开启（`APP_AUTH_ENABLED=true`）后，需先在聊天页登录，接口会校验 Bearer token
+
+```powershell
+# 典型接口示例
+POST /api/crypto/symmetric/encrypt   {"algorithm":"AES-GCM","plaintext":"...","password":"..."}
+POST /api/crypto/asymmetric/keys     {"algorithm":"RSA"}
+POST /api/crypto/asymmetric/sign     {"algorithm":"ECDSA","message":"...","privateKey":"..."}
+POST /api/crypto/exchange/ecdh       {}
+```
+
+> 仅用于教学演示，不要把这些接口当作生产加密服务。
+
+
+
 ## 账号（邮箱注册登录）
 
 > **当前开发阶段登录注册默认关闭**（`APP_AUTH_ENABLED=false`）：打开页面直接进入"游客模式"，历史会话照常用。功能完成后设 `APP_AUTH_ENABLED=true` 重新开启，**首个注册的用户会自动接管此前所有会话**。
