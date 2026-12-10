@@ -1,0 +1,194 @@
+## 附录：术语表
+
+| 英文 | 中文 |
+|---|---|
+| adversary / attacker | 攻击者 |
+| advantage | 优势 |
+| AEAD (authenticated encryption with associated data) | 带关联数据的认证加密（AEAD） |
+| AES (Advanced Encryption Standard) | 高级加密标准（AES） |
+| algorithmic attack | 算法攻击 |
+| associated data | 关联数据 |
+| attack game | 攻击游戏 |
+| auction | 拍卖 |
+| authenticated data structure | 认证数据结构 |
+| authenticated encryption | 认证加密 |
+| binding | 绑定性 |
+| birthday attack | 生日攻击 |
+| bit commitment | 比特承诺 |
+| bit string | 比特串 |
+| bit-wise | 比特级 |
+| block cipher | 分组密码 |
+| block-wise | 块级 |
+| capacity | 容量 |
+| Carter-Wegman MAC | Carter-Wegman MAC |
+| CBC mode | CBC 模式（密码分组链接模式） |
+| CBC-MAC | CBC-MAC |
+| certificate | 证书 |
+| challenge | 挑战 |
+| chosen ciphertext attack (CCA) | 选择密文攻击 |
+| chosen plaintext attack (CPA) | 选择明文攻击 |
+| cipher | 密码算法；密码 |
+| cipher block chaining | 密码分组链接 |
+| ciphertext | 密文 |
+| ciphertext integrity | 密文完整性 |
+| ciphertext space | 密文空间 |
+| ciphertext stealing | 密文窃取 |
+| claim | 断言 |
+| CMAC | CMAC |
+| coin flipping | 抛硬币 |
+| collision | 碰撞 |
+| collision resistance | 抗碰撞性 |
+| collision-resistant hash function | 抗碰撞哈希函数 |
+| commitment scheme | 承诺方案 |
+| compression function | 压缩函数 |
+| computational cipher | 计算密码 |
+| computational indistinguishability | 计算不可区分性 |
+| computational UHF | 计算型 UHF |
+| correctness | 正确性 |
+| corollary | 推论 |
+| counter | 计数器 |
+| counter mode (CTR) | 计数器模式 |
+| cryptanalysis | 密码分析 |
+| data block | 数据块 |
+| Davies-Meyer construction | Davies-Meyer 构造 |
+| DES (Data Encryption Standard) | 数据加密标准（DES） |
+| deterministic counter mode | 确定性计数器模式 |
+| digest | 摘要 |
+| distinguisher | 区分器 |
+| domain extension | 定义域扩展 |
+| eavesdropping | 窃听 |
+| ECBC | ECBC |
+| encrypted PRF | 加密 PRF |
+| encrypt-then-MAC | 先加密后 MAC（EtM） |
+| encryption scheme | 加密方案 |
+| entropy | 熵 |
+| entropy source | 熵源 |
+| Even-Mansour block cipher | Even-Mansour 分组密码 |
+| example | 例 |
+| exercise | 习题 |
+| exhaustive search | 穷举搜索 |
+| existential forgery | 存在性伪造 |
+| expansion factor | 扩展因子 |
+| fault injection attack | 故障注入攻击 |
+| Feistel network | 费斯妥网络 |
+| fingerprint | 指纹 |
+| forger | 伪造者 |
+| forgery | 伪造 |
+| GCM (Galois/counter mode) | GCM（伽罗瓦/计数器模式） |
+| hash function | 哈希函数 |
+| hiding | 隐藏性 |
+| HKDF | HKDF |
+| HMAC | HMAC |
+| hybrid argument | 混合论证 |
+| hybrid construction | 混合构造 |
+| ideal cipher model | 理想密码模型 |
+| ideal permutation model | 理想置换模型 |
+| independence | 独立性 |
+| information-theoretic security | 信息论安全 |
+| iterated cipher | 迭代密码 |
+| key | 密钥 |
+| key derivation function (KDF) | 密钥派生函数（KDF） |
+| key expansion | 密钥扩展 |
+| key space | 密钥空间 |
+| keystream | 密钥流 |
+| leftover hash lemma | 剩余哈希引理 |
+| lemma | 引理 |
+| linear congruential generator (LCG) | 线性同余生成器 |
+| linear feedback shift register (LFSR) | 线性反馈移位寄存器 |
+| little-endian | 小端序 |
+| Luby-Rackoff construction | Luby-Rackoff 构造 |
+| MAC (message authentication code) | 消息认证码（MAC） |
+| MAC-then-encrypt | 先 MAC 后加密（MtE） |
+| malleability | 可延展性 |
+| many-time key | 多时密钥 |
+| Merkle tree | Merkle 树 |
+| Merkle-Damgård construction | Merkle-Damgård 构造 |
+| message digest | 消息摘要 |
+| message integrity | 消息完整性 |
+| message space | 消息空间 |
+| min-entropy | 最小熵 |
+| mixnet | 混网 |
+| multi-key attack | 多密钥攻击 |
+| multi-query | 多查询 |
+| negligible | 可忽略的 |
+| next-bit test | 下一位测试 |
+| NMAC | NMAC |
+| nonce | 随机数（nonce） |
+| notes | 注记 |
+| onion routing | 洋葱路由 |
+| one-time key | 一次性密钥 |
+| one-time MAC | 一次性 MAC |
+| one-time pad (OTP) | 一次性密码本 |
+| one-way function | 单向函数 |
+| opening | 打开（承诺值） |
+| oracle | 预言机 |
+| padding | 填充 |
+| padding oracle attack | 填充预言机攻击 |
+| padding rule | 填充规则 |
+| pairwise unpredictable function (PUF) | 两两不可预测函数 |
+| perfect security | 完美保密性 |
+| permutation | 置换 |
+| PIR (private information retrieval) | 私有信息检索（PIR） |
+| plaintext | 明文 |
+| PMAC | PMAC |
+| poly-bounded | 多项式有界的 |
+| preimage | 原像 |
+| predictor | 预测器 |
+| prefix-free encoding | 无前缀编码 |
+| probability distribution | 概率分布 |
+| proof | 证明 |
+| proof by reduction | 归约证明 |
+| proof idea | 证明思路 |
+| pseudorandom function (PRF) | 伪随机函数 |
+| pseudorandom generator (PRG) | 伪随机生成器 |
+| pseudorandom permutation (PRP) | 伪随机置换 |
+| random function | 真随机函数 |
+| random oracle model | 随机预言机模型 |
+| random permutation | 随机置换 |
+| randomized counter mode | 随机化计数器模式 |
+| random variable | 随机变量 |
+| randomness extractor | 随机性提取器 |
+| rate | 速率 |
+| reduction | 归约 |
+| revocable broadcast encryption | 可撤销广播加密 |
+| round cipher | 轮密码 |
+| round function | 轮函数 |
+| round key | 轮密钥 |
+| salt | 盐 |
+| second preimage | 第二原像 |
+| seed | 种子 |
+| semantic security | 语义安全 |
+| SHA-1 | SHA-1 |
+| SHA-256 | SHA-256 |
+| SHA-3 | SHA-3 |
+| SHAKE | SHAKE |
+| Shannon cipher | 香农密码 |
+| side-channel attack | 侧信道攻击 |
+| sponge construction | 海绵构造 |
+| squeeze | 挤出 |
+| SSH | SSH |
+| state | 状态 |
+| statistical indistinguishability | 统计不可区分性 |
+| stream cipher | 流密码 |
+| subset sum generator | 子集和生成器 |
+| substitution cipher | 替换密码 |
+| super-poly | 超多项式的 |
+| tag | 标签 |
+| target collision resistance (TCR) | 目标抗碰撞性 |
+| theorem | 定理 |
+| timing attack | 计时攻击 |
+| TLS | TLS |
+| tree construction | 树构造 |
+| tweakable block cipher | 可调分组密码 |
+| two-key nest | 双密钥嵌套 |
+| two-time pad | 两次一密 |
+| unconditional security | 无条件安全 |
+| uniform distribution | 均匀分布 |
+| union bound | 联合界 |
+| universal hash function (UHF) | 通用哈希函数（UHF） |
+| variable length one-time pad | 变长一次性密码本 |
+| verification | 验证 |
+| verifier | 验证者 |
+| WEP (Wired Equivalent Privacy) | 有线等效保密（WEP） |
+| XEX | XEX |
+| XTS | XTS |
