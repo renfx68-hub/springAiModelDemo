@@ -2,11 +2,13 @@
 
 | 英文 | 中文 |
 |---|---|
+| accumulator | 累加器 |
 | adversary / attacker | 攻击者 |
 | advantage | 优势 |
 | AEAD (authenticated encryption with associated data) | 带关联数据的认证加密（AEAD） |
 | AES (Advanced Encryption Standard) | 高级加密标准（AES） |
 | algorithmic attack | 算法攻击 |
+| anonymous key exchange | 匿名密钥交换 |
 | associated data | 关联数据 |
 | attack game | 攻击游戏 |
 | auction | 拍卖 |
@@ -23,6 +25,7 @@
 | Carter-Wegman MAC | Carter-Wegman MAC |
 | CBC mode | CBC 模式（密码分组链接模式） |
 | CBC-MAC | CBC-MAC |
+| CDH assumption | CDH 假设（计算 Diffie-Hellman 假设） |
 | certificate | 证书 |
 | challenge | 挑战 |
 | chosen ciphertext attack (CCA) | 选择密文攻击 |
@@ -51,18 +54,22 @@
 | cryptanalysis | 密码分析 |
 | data block | 数据块 |
 | Davies-Meyer construction | Davies-Meyer 构造 |
+| DDH assumption | DDH 假设（判定 Diffie-Hellman 假设） |
 | DES (Data Encryption Standard) | 数据加密标准（DES） |
 | deterministic counter mode | 确定性计数器模式 |
 | digest | 摘要 |
+| discrete logarithm | 离散对数 |
 | distinguisher | 区分器 |
 | domain extension | 定义域扩展 |
 | eavesdropping | 窃听 |
 | ECBC | ECBC |
+| ElGamal encryption | ElGamal 加密 |
 | encrypted PRF | 加密 PRF |
 | encrypt-then-MAC | 先加密后 MAC（EtM） |
 | encryption scheme | 加密方案 |
 | entropy | 熵 |
 | entropy source | 熵源 |
+| ETDF (encryption using a trapdoor function) | 用陷门函数加密（ETDF） |
 | Even-Mansour block cipher | Even-Mansour 分组密码 |
 | example | 例 |
 | exercise | 习题 |
@@ -75,12 +82,14 @@
 | forger | 伪造者 |
 | forgery | 伪造 |
 | GCM (Galois/counter mode) | GCM（伽罗瓦/计数器模式） |
+| group key exchange | 组密钥交换 |
 | hash function | 哈希函数 |
 | hiding | 隐藏性 |
 | HKDF | HKDF |
 | HMAC | HMAC |
 | hybrid argument | 混合论证 |
 | hybrid construction | 混合构造 |
+| hybrid encryption | 混合加密 |
 | ideal cipher model | 理想密码模型 |
 | ideal permutation model | 理想置换模型 |
 | independence | 独立性 |
@@ -88,6 +97,8 @@
 | iterated cipher | 迭代密码 |
 | key | 密钥 |
 | key derivation function (KDF) | 密钥派生函数（KDF） |
+| key escrow | 密钥托管 |
+| key exchange | 密钥交换 |
 | key expansion | 密钥扩展 |
 | key space | 密钥空间 |
 | keystream | 密钥流 |
@@ -100,7 +111,9 @@
 | MAC (message authentication code) | 消息认证码（MAC） |
 | MAC-then-encrypt | 先 MAC 后加密（MtE） |
 | malleability | 可延展性 |
+| man-in-the-middle attack | 中间人攻击 |
 | many-time key | 多时密钥 |
+| Merkle puzzles | Merkle 谜题 |
 | Merkle tree | Merkle 树 |
 | Merkle-Damgård construction | Merkle-Damgård 构造 |
 | message digest | 消息摘要 |
@@ -115,16 +128,20 @@
 | NMAC | NMAC |
 | nonce | 随机数（nonce） |
 | notes | 注记 |
+| oblivious PRF (OPRF) | 不经意伪随机函数（OPRF） |
+| oblivious transfer (OT) | 不经意传输（OT） |
 | onion routing | 洋葱路由 |
 | one-time key | 一次性密钥 |
 | one-time MAC | 一次性 MAC |
 | one-time pad (OTP) | 一次性密码本 |
 | one-way function | 单向函数 |
+| one-way trapdoor function | 单向陷门函数 |
 | opening | 打开（承诺值） |
 | oracle | 预言机 |
 | padding | 填充 |
 | padding oracle attack | 填充预言机攻击 |
 | padding rule | 填充规则 |
+| Paillier encryption | Paillier 加密 |
 | pairwise unpredictable function (PUF) | 两两不可预测函数 |
 | perfect security | 完美保密性 |
 | permutation | 置换 |
@@ -139,13 +156,19 @@
 | proof | 证明 |
 | proof by reduction | 归约证明 |
 | proof idea | 证明思路 |
+| protocol | 协议 |
+| proxy re-encryption | 代理重加密 |
 | pseudorandom function (PRF) | 伪随机函数 |
 | pseudorandom generator (PRG) | 伪随机生成器 |
 | pseudorandom permutation (PRP) | 伪随机置换 |
+| public key | 公钥 |
+| public-key encryption | 公钥加密 |
 | random function | 真随机函数 |
 | random oracle model | 随机预言机模型 |
 | random permutation | 随机置换 |
+| random self-reducibility | 随机自归约性 |
 | randomized counter mode | 随机化计数器模式 |
+| randomized encryption | 随机化加密 |
 | random variable | 随机变量 |
 | randomness extractor | 随机性提取器 |
 | rate | 速率 |
@@ -154,8 +177,10 @@
 | round cipher | 轮密码 |
 | round function | 轮函数 |
 | round key | 轮密钥 |
+| RSA assumption | RSA 假设 |
 | salt | 盐 |
 | second preimage | 第二原像 |
+| secret key (sk) | 私钥 |
 | seed | 种子 |
 | semantic security | 语义安全 |
 | SHA-1 | SHA-1 |
@@ -178,6 +203,9 @@
 | theorem | 定理 |
 | timing attack | 计时攻击 |
 | TLS | TLS |
+| transcript | 抄本 |
+| trapdoor function | 陷门函数 |
+| trapdoor permutation | 陷门置换 |
 | tree construction | 树构造 |
 | tweakable block cipher | 可调分组密码 |
 | two-key nest | 双密钥嵌套 |
@@ -190,5 +218,6 @@
 | verification | 验证 |
 | verifier | 验证者 |
 | WEP (Wired Equivalent Privacy) | 有线等效保密（WEP） |
+| witness | 证据 |
 | XEX | XEX |
 | XTS | XTS |
