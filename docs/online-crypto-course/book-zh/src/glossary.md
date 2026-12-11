@@ -18,6 +18,7 @@
 | auction | 拍卖 |
 | authenticated data structure | 认证数据结构 |
 | authenticated encryption | 认证加密 |
+| baby step/giant step (BSGS) | 小步大步法（BSGS） |
 | bilinear Diffie–Hellman (BDH) | 双线性 Diffie–Hellman（BDH） |
 | bilinear map | 双线性映射 |
 | binding | 绑定性 |
@@ -57,10 +58,12 @@
 | collision resistance | 抗碰撞性 |
 | collision-resistant hash function | 抗碰撞哈希函数 |
 | commitment scheme | 承诺方案 |
+| composite order group | 合数阶群 |
 | compression function | 压缩函数 |
 | computational cipher | 计算密码 |
 | computational indistinguishability | 计算不可区分性 |
 | computational UHF | 计算型 UHF |
+| continued fraction | 连分数 |
 | corollary | 推论 |
 | correctness | 正确性 |
 | counter | 计数器 |
@@ -88,6 +91,7 @@
 | ElGamal encryption | ElGamal 加密 |
 | elliptic curve | 椭圆曲线 |
 | elliptic curve discrete logarithm problem (ECDLP) | 椭圆曲线离散对数问题（ECDLP） |
+| elliptic curve method (ECM) | 椭圆曲线方法（ECM） |
 | embedding degree | 嵌入度 |
 | encrypt-then-MAC | 先加密后 MAC（EtM） |
 | encrypted PRF | 加密 PRF |
@@ -105,6 +109,7 @@
 | existential unforgeability | 存在性不可伪造 |
 | expansion factor | 扩展因子 |
 | fair exchange | 公平交换 |
+| fault attack | 故障攻击 |
 | fault injection attack | 故障注入攻击 |
 | Feistel network | 费斯妥网络 |
 | fingerprint | 指纹 |
@@ -114,6 +119,8 @@
 | full domain hash (FDH) | 全域哈希（FDH） |
 | functional encryption | 函数加密 |
 | GCM (Galois/counter mode) | GCM（伽罗瓦/计数器模式） |
+| general number field sieve (GNFS) | 一般数域筛法（GNFS） |
+| generic group model | 泛群模型 |
 | graded encoding | 分级编码 |
 | group key exchange | 组密钥交换 |
 | group law | 群律 |
@@ -135,6 +142,7 @@
 | identity | 身份 |
 | independence | 独立性 |
 | indexed signature | 带索引的签名 |
+| information leakage | 信息泄露 |
 | information-theoretic security | 信息论安全 |
 | inner product functional encryption | 内积函数加密 |
 | interactive CDH (ICDH) assumption | 交互式 CDH（ICDH）假设 |
@@ -153,6 +161,8 @@
 | linear congruential generator (LCG) | 线性同余生成器 |
 | linear feedback shift register (LFSR) | 线性反馈移位寄存器 |
 | little-endian | 小端序 |
+| low secret exponent | 低秘密指数 |
+| lower bound | 下界 |
 | Luby-Rackoff construction | Luby-Rackoff 构造 |
 | MAC (message authentication code) | 消息认证码（MAC） |
 | MAC-then-encrypt | 先 MAC 后加密（MtE） |
@@ -179,6 +189,7 @@
 | next-bit test | 下一位测试 |
 | NMAC | NMAC |
 | non-degenerate | 非退化 |
+| non-uniform primes | 非均匀素数 |
 | nonce | 随机数（nonce） |
 | notes | 注记 |
 | OAEP (optimal asymmetric encryption padding) | 最优非对称加密填充（OAEP） |
@@ -209,12 +220,16 @@
 | PKCS1 | PKCS1（RSA 密码学标准 #1） |
 | plaintext | 明文 |
 | PMAC | PMAC |
+| Pohlig–Hellman algorithm | Pohlig–Hellman 算法 |
 | point at infinity | 无穷远点 |
+| Pollard's rho algorithm | Pollard rho 算法 |
 | poly-bounded | 多项式有界的 |
+| post-quantum cryptography | 后量子密码学 |
 | predicate encryption | 谓词加密 |
 | predictor | 预测器 |
 | prefix-free encoding | 无前缀编码 |
 | preimage | 原像 |
+| preprocessing attack | 预处理攻击 |
 | private set intersection (PSI) | 私有集合求交（PSI） |
 | probabilistic signature scheme (PSS) | 概率签名方案（PSS） |
 | probability distribution | 概率分布 |
@@ -232,6 +247,9 @@
 | public key infrastructure (PKI) | 公钥基础设施（PKI） |
 | public-key encryption | 公钥加密 |
 | q-time signature | q 次签名 |
+| quantum attack | 量子攻击 |
+| quantum computer | 量子计算机 |
+| qubit | 量子比特 |
 | random function | 真随机函数 |
 | random oracle model | 随机预言机模型 |
 | random permutation | 随机置换 |
@@ -248,6 +266,8 @@
 | round function | 轮函数 |
 | round key | 轮密钥 |
 | RSA assumption | RSA 假设 |
+| RSA challenge numbers | RSA 挑战数 |
+| RSA modulus | RSA 模数 |
 | SAEP | SAEP（简化 OAEP 填充） |
 | salt | 盐 |
 | second preimage | 第二原像 |
@@ -261,6 +281,7 @@
 | SHA-3 | SHA-3 |
 | SHAKE | SHAKE |
 | Shannon cipher | 香农密码 |
+| Shor's algorithm | Shor 算法 |
 | side-channel attack | 侧信道攻击 |
 | signature aggregation | 签名聚合 |
 | signature scheme | 签名方案 |
@@ -268,10 +289,12 @@
 | signing key | 签名密钥 |
 | smooth projective hash function | 平滑投影哈希函数 |
 | sponge construction | 海绵构造 |
+| square root time algorithm | 平方根时间算法 |
 | squeeze | 挤出 |
 | SSH | SSH |
 | state | 状态 |
 | stateless signature | 无状态签名 |
+| static Diffie–Hellman (SDH) | 静态 Diffie–Hellman（SDH） |
 | statistical indistinguishability | 统计不可区分性 |
 | stream cipher | 流密码 |
 | strongly binding aggregate signature | 强绑定聚合签名 |
