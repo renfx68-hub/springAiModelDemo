@@ -3,17 +3,23 @@
 | 英文 | 中文 |
 |---|---|
 | accumulator | 累加器 |
+| adaptive security | 自适应安全 |
 | advantage | 优势 |
 | adversary / attacker | 攻击者 |
 | AEAD (authenticated encryption with associated data) | 带关联数据的认证加密（AEAD） |
 | AES (Advanced Encryption Standard) | 高级加密标准（AES） |
+| aggregate signature | 聚合签名 |
 | algorithmic attack | 算法攻击 |
+| anonymous IBE | 匿名 IBE |
 | anonymous key exchange | 匿名密钥交换 |
 | associated data | 关联数据 |
 | attack game | 攻击游戏 |
+| attribute-based encryption (ABE) | 属性基加密（ABE） |
 | auction | 拍卖 |
 | authenticated data structure | 认证数据结构 |
 | authenticated encryption | 认证加密 |
+| bilinear Diffie–Hellman (BDH) | 双线性 Diffie–Hellman（BDH） |
+| bilinear map | 双线性映射 |
 | binding | 绑定性 |
 | birthday attack | 生日攻击 |
 | bit commitment | 比特承诺 |
@@ -22,6 +28,8 @@
 | Bleichenbacher attack | Bleichenbacher 攻击（针对 RSA-PKCS1 的填充预言机攻击） |
 | block cipher | 分组密码 |
 | block-wise | 块级 |
+| BLS signature | BLS 签名 |
+| BLS signature aggregation | BLS 签名聚合 |
 | broadcast authentication | 广播认证 |
 | capacity | 容量 |
 | Carter-Wegman MAC | Carter-Wegman MAC |
@@ -43,6 +51,7 @@
 | ciphertext stealing | 密文窃取 |
 | claim | 断言 |
 | CMAC | CMAC |
+| co-CDH assumption | co-CDH 假设 |
 | coin flipping | 抛硬币 |
 | collision | 碰撞 |
 | collision resistance | 抗碰撞性 |
@@ -57,6 +66,7 @@
 | counter | 计数器 |
 | counter mode (CTR) | 计数器模式 |
 | cryptanalysis | 密码分析 |
+| d-CDH assumption | d-CDH 假设 |
 | data block | 数据块 |
 | Davies-Meyer construction | Davies-Meyer 构造 |
 | DDH assumption | DDH 假设（判定 Diffie-Hellman 假设） |
@@ -72,7 +82,13 @@
 | domain extension | 定义域扩展 |
 | eavesdropping | 窃听 |
 | ECBC | ECBC |
+| ECDH (elliptic curve Diffie–Hellman) | 椭圆曲线 Diffie–Hellman（ECDH） |
+| ECDSA (elliptic curve digital signature algorithm) | 椭圆曲线数字签名算法（ECDSA） |
+| Edwards curve | Edwards 曲线 |
 | ElGamal encryption | ElGamal 加密 |
+| elliptic curve | 椭圆曲线 |
+| elliptic curve discrete logarithm problem (ECDLP) | 椭圆曲线离散对数问题（ECDLP） |
+| embedding degree | 嵌入度 |
 | encrypt-then-MAC | 先加密后 MAC（EtM） |
 | encrypted PRF | 加密 PRF |
 | encryption oracle | 加密预言机 |
@@ -88,6 +104,7 @@
 | existential forgery | 存在性伪造 |
 | existential unforgeability | 存在性不可伪造 |
 | expansion factor | 扩展因子 |
+| fair exchange | 公平交换 |
 | fault injection attack | 故障注入攻击 |
 | Feistel network | 费斯妥网络 |
 | fingerprint | 指纹 |
@@ -95,8 +112,11 @@
 | forgery | 伪造 |
 | forward security | 前向安全 |
 | full domain hash (FDH) | 全域哈希（FDH） |
+| functional encryption | 函数加密 |
 | GCM (Galois/counter mode) | GCM（伽罗瓦/计数器模式） |
+| graded encoding | 分级编码 |
 | group key exchange | 组密钥交换 |
+| group law | 群律 |
 | hash chain | 哈希链 |
 | hash function | 哈希函数 |
 | hash proof system | 哈希证明系统 |
@@ -109,11 +129,14 @@
 | hybrid argument | 混合论证 |
 | hybrid construction | 混合构造 |
 | hybrid encryption | 混合加密 |
+| IBE (identity-based encryption) | 基于身份的加密（IBE） |
 | ideal cipher model | 理想密码模型 |
 | ideal permutation model | 理想置换模型 |
+| identity | 身份 |
 | independence | 独立性 |
 | indexed signature | 带索引的签名 |
 | information-theoretic security | 信息论安全 |
+| inner product functional encryption | 内积函数加密 |
 | interactive CDH (ICDH) assumption | 交互式 CDH（ICDH）假设 |
 | iterated cipher | 迭代密码 |
 | KEM (key encapsulation mechanism) | 密钥封装机制（KEM） |
@@ -136,19 +159,26 @@
 | malleability | 可延展性 |
 | man-in-the-middle attack | 中间人攻击 |
 | many-time key | 多时密钥 |
+| master public key | 主公钥 |
+| master secret key | 主私钥 |
 | Merkle puzzles | Merkle 谜题 |
 | Merkle tree | Merkle 树 |
 | Merkle-Damgård construction | Merkle-Damgård 构造 |
 | message digest | 消息摘要 |
 | message integrity | 消息完整性 |
 | message space | 消息空间 |
+| Miller's algorithm | Miller 算法 |
 | min-entropy | 最小熵 |
 | mixnet | 混网 |
+| Montgomery curve | Montgomery 曲线 |
+| MOV attack | MOV 攻击 |
 | multi-key attack | 多密钥攻击 |
 | multi-query | 多查询 |
+| multilinear map | 多线性映射 |
 | negligible | 可忽略的 |
 | next-bit test | 下一位测试 |
 | NMAC | NMAC |
+| non-degenerate | 非退化 |
 | nonce | 随机数（nonce） |
 | notes | 注记 |
 | OAEP (optimal asymmetric encryption padding) | 最优非对称加密填充（OAEP） |
@@ -170,6 +200,8 @@
 | padding oracle attack | 填充预言机攻击 |
 | padding rule | 填充规则 |
 | Paillier encryption | Paillier 加密 |
+| pairing | 配对 |
+| pairing-based cryptography | 基于配对的密码学 |
 | pairwise unpredictable function (PUF) | 两两不可预测函数 |
 | perfect security | 完美保密性 |
 | permutation | 置换 |
@@ -177,7 +209,9 @@
 | PKCS1 | PKCS1（RSA 密码学标准 #1） |
 | plaintext | 明文 |
 | PMAC | PMAC |
+| point at infinity | 无穷远点 |
 | poly-bounded | 多项式有界的 |
+| predicate encryption | 谓词加密 |
 | predictor | 预测器 |
 | prefix-free encoding | 无前缀编码 |
 | preimage | 原像 |
@@ -188,6 +222,7 @@
 | proof | 证明 |
 | proof by reduction | 归约证明 |
 | proof idea | 证明思路 |
+| proof of possession | 持有证明 |
 | protocol | 协议 |
 | proxy re-encryption | 代理重加密 |
 | pseudorandom function (PRF) | 伪随机函数 |
@@ -208,6 +243,7 @@
 | rate | 速率 |
 | reduction | 归约 |
 | revocable broadcast encryption | 可撤销广播加密 |
+| rogue-key attack | 恶意密钥攻击 |
 | round cipher | 轮密码 |
 | round function | 轮函数 |
 | round key | 轮密钥 |
@@ -216,7 +252,9 @@
 | salt | 盐 |
 | second preimage | 第二原像 |
 | secret key (sk) | 私钥 |
+| security twist | 安全转折 |
 | seed | 种子 |
+| selective security | 选择性安全 |
 | semantic security | 语义安全 |
 | SHA-1 | SHA-1 |
 | SHA-256 | SHA-256 |
@@ -224,6 +262,7 @@
 | SHAKE | SHAKE |
 | Shannon cipher | 香农密码 |
 | side-channel attack | 侧信道攻击 |
+| signature aggregation | 签名聚合 |
 | signature scheme | 签名方案 |
 | signcryption | 签名加密（signcryption） |
 | signing key | 签名密钥 |
@@ -235,6 +274,7 @@
 | stateless signature | 无状态签名 |
 | statistical indistinguishability | 统计不可区分性 |
 | stream cipher | 流密码 |
+| strongly binding aggregate signature | 强绑定聚合签名 |
 | subset sum generator | 子集和生成器 |
 | substitution cipher | 替换密码 |
 | super-poly | 超多项式的 |
@@ -244,6 +284,7 @@
 | theorem | 定理 |
 | timing attack | 计时攻击 |
 | TLS | TLS |
+| torsion group | 挠群 |
 | transcript | 抄本 |
 | trapdoor function | 陷门函数 |
 | trapdoor permutation | 陷门置换 |
@@ -262,8 +303,11 @@
 | verification | 验证 |
 | verification key | 验证密钥 |
 | verifier | 验证者 |
+| Waters hash | Waters 哈希 |
+| Weierstrass form | Weierstrass 形式 |
 | WEP (Wired Equivalent Privacy) | 有线等效保密（WEP） |
 | Winternitz one-time signature | Winternitz 一次性签名 |
 | witness | 证据 |
 | XEX | XEX |
 | XTS | XTS |
+|---|---|
