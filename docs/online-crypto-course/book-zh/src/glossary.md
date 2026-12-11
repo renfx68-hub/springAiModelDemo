@@ -22,6 +22,7 @@
 | Bleichenbacher attack | Bleichenbacher 攻击（针对 RSA-PKCS1 的填充预言机攻击） |
 | block cipher | 分组密码 |
 | block-wise | 块级 |
+| broadcast authentication | 广播认证 |
 | capacity | 容量 |
 | Carter-Wegman MAC | Carter-Wegman MAC |
 | CBC mode | CBC 模式（密码分组链接模式） |
@@ -60,6 +61,7 @@
 | Davies-Meyer construction | Davies-Meyer 构造 |
 | DDH assumption | DDH 假设（判定 Diffie-Hellman 假设） |
 | decryption oracle | 解密预言机 |
+| delayed authentication | 延迟认证 |
 | DEM (data encapsulation mechanism) | 数据封装机制（DEM） |
 | DES (Data Encryption Standard) | 数据加密标准（DES） |
 | deterministic counter mode | 确定性计数器模式 |
@@ -95,18 +97,22 @@
 | full domain hash (FDH) | 全域哈希（FDH） |
 | GCM (Galois/counter mode) | GCM（伽罗瓦/计数器模式） |
 | group key exchange | 组密钥交换 |
+| hash chain | 哈希链 |
 | hash function | 哈希函数 |
 | hash proof system | 哈希证明系统 |
 | hash-and-sign paradigm | 哈希-签名范式 |
+| hash-based signature | 基于哈希的签名 |
 | hiding | 隐藏性 |
 | HKDF | HKDF |
 | HMAC | HMAC |
+| HORS / HORST | HORS / HORST（短 Lamport 签名及 Merkle 树变体） |
 | hybrid argument | 混合论证 |
 | hybrid construction | 混合构造 |
 | hybrid encryption | 混合加密 |
 | ideal cipher model | 理想密码模型 |
 | ideal permutation model | 理想置换模型 |
 | independence | 独立性 |
+| indexed signature | 带索引的签名 |
 | information-theoretic security | 信息论安全 |
 | interactive CDH (ICDH) assumption | 交互式 CDH（ICDH）假设 |
 | iterated cipher | 迭代密码 |
@@ -118,6 +124,7 @@
 | key expansion | 密钥扩展 |
 | key space | 密钥空间 |
 | keystream | 密钥流 |
+| Lamport signature | Lamport 签名 |
 | leftover hash lemma | 剩余哈希引理 |
 | lemma | 引理 |
 | linear congruential generator (LCG) | 线性同余生成器 |
@@ -153,8 +160,10 @@
 | one-time pad (OTP) | 一次性密码本 |
 | one-time signature | 一次性签名 |
 | one-way function | 单向函数 |
+| one-way on d iterates | d 次迭代单向（定义 14.5） |
 | one-way trapdoor function | 单向陷门函数 |
 | onion routing | 洋葱路由 |
+| online/offline signature | 在线/离线签名 |
 | opening | 打开（承诺值） |
 | oracle | 预言机 |
 | padding | 填充 |
@@ -187,6 +196,7 @@
 | public key | 公钥 |
 | public key infrastructure (PKI) | 公钥基础设施（PKI） |
 | public-key encryption | 公钥加密 |
+| q-time signature | q 次签名 |
 | random function | 真随机函数 |
 | random oracle model | 随机预言机模型 |
 | random permutation | 随机置换 |
@@ -222,6 +232,7 @@
 | squeeze | 挤出 |
 | SSH | SSH |
 | state | 状态 |
+| stateless signature | 无状态签名 |
 | statistical indistinguishability | 统计不可区分性 |
 | stream cipher | 流密码 |
 | subset sum generator | 子集和生成器 |
@@ -229,6 +240,7 @@
 | super-poly | 超多项式的 |
 | tag | 标签 |
 | target collision resistance (TCR) | 目标抗碰撞性 |
+| TESLA | TESLA（广播认证协议） |
 | theorem | 定理 |
 | timing attack | 计时攻击 |
 | TLS | TLS |
@@ -236,6 +248,7 @@
 | trapdoor function | 陷门函数 |
 | trapdoor permutation | 陷门置换 |
 | tree construction | 树构造 |
+| treehash | treehash 算法（Merkle 树遍历） |
 | tweakable block cipher | 可调分组密码 |
 | two-key nest | 双密钥嵌套 |
 | two-time pad | 两次一密 |
@@ -250,6 +263,7 @@
 | verification key | 验证密钥 |
 | verifier | 验证者 |
 | WEP (Wired Equivalent Privacy) | 有线等效保密（WEP） |
+| Winternitz one-time signature | Winternitz 一次性签名 |
 | witness | 证据 |
 | XEX | XEX |
 | XTS | XTS |

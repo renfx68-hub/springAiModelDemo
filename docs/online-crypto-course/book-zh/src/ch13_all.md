@@ -1,6 +1,6 @@
 ## 关于本译本
 
-本文件是 Dan Boneh 与 Victor Shoup 所著免费教材 *A Graduate Course in Applied Cryptography*（Version 0.6，2023 年 1 月）第 13 章“数字签名”的简体中文精译版，对应原书第 526–583 页。
+本文件是 Dan Boneh 与 Victor Shoup 所著免费教材 *A Graduate Course in Applied Cryptography*（Version 0.6，2023 年 1 月）第 13 章“数字签名”的简体中文精译版，对应原书第 526–582 页。
 
 阅读说明：
 
