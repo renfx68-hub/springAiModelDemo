@@ -3,6 +3,7 @@
 | 英文 | 中文 |
 |---|---|
 | accumulator | 累加器 |
+| accepting conversation | 可接受对话 |
 | active attack | 主动攻击 |
 | adaptive security | 自适应安全 |
 | advantage | 优势 |
@@ -40,7 +41,9 @@
 | CDH assumption | CDH 假设（计算 Diffie-Hellman 假设） |
 | certificate | 证书 |
 | certificate authority (CA) | 证书颁发机构（CA） |
+| Chaum–Pedersen protocol | Chaum–Pedersen 协议 |
 | challenge | 挑战 |
+| challenge space | 挑战空间 |
 | challenge-response protocol | 挑战-响应协议 |
 | chosen ciphertext attack (CCA) | 选择密文攻击 |
 | chosen ciphertext security (CCA security) | 选择密文安全性 |
@@ -66,6 +69,7 @@
 | computational indistinguishability | 计算不可区分性 |
 | computational UHF | 计算型 UHF |
 | continued fraction | 连分数 |
+| conversation | 对话 |
 | corollary | 推论 |
 | correctness | 正确性 |
 | counter | 计数器 |
@@ -99,6 +103,7 @@
 | elliptic curve method (ECM) | 椭圆曲线方法（ECM） |
 | embedding degree | 嵌入度 |
 | encrypt-then-MAC | 先加密后 MAC（EtM） |
+| encrypt-then-prove | 先加密后证明 |
 | encrypted PRF | 加密 PRF |
 | encryption oracle | 加密预言机 |
 | encryption scheme | 加密方案 |
@@ -113,10 +118,12 @@
 | existential forgery | 存在性伪造 |
 | existential unforgeability | 存在性不可伪造 |
 | expansion factor | 扩展因子 |
+| extractor | 提取器 |
 | fair exchange | 公平交换 |
 | fault attack | 故障攻击 |
 | fault injection attack | 故障注入攻击 |
 | Feistel network | 费斯妥网络 |
+| Fiat–Shamir heuristic | Fiat–Shamir 启发式方法 |
 | fingerprint | 指纹 |
 | forger | 伪造者 |
 | forgery | 伪造 |
@@ -137,6 +144,7 @@
 | hiding | 隐藏性 |
 | HKDF | HKDF |
 | HMAC | HMAC |
+| honest verifier zero knowledge (HVZK) | 诚实验证者零知识（HVZK） |
 | HORS / HORST | HORS / HORST（短 Lamport 签名及 Merkle 树变体） |
 | HOTP (HMAC-based one-time password) | HOTP（基于 HMAC 的一次性口令） |
 | hybrid argument | 混合论证 |
@@ -192,6 +200,7 @@
 | mixnet | 混网 |
 | Montgomery curve | Montgomery 曲线 |
 | MOV attack | MOV 攻击 |
+| multi-extractability | 多重可提取性 |
 | multi-key attack | 多密钥攻击 |
 | multi-query | 多查询 |
 | multilinear map | 多线性映射 |
@@ -206,6 +215,8 @@
 | OAEP+ | OAEP+（增强版 OAEP） |
 | oblivious PRF (OPRF) | 不经意伪随机函数（OPRF） |
 | oblivious transfer (OT) | 不经意传输（OT） |
+| Okamoto's identification protocol | Okamoto 身份识别协议 |
+| Okamoto's protocol for representations | Okamoto 表示协议 |
 | one-time key | 一次性密钥 |
 | one-time MAC | 一次性 MAC |
 | one-time pad (OTP) | 一次性密码本 |
@@ -224,6 +235,7 @@
 | Paillier encryption | Paillier 加密 |
 | pairing | 配对 |
 | pairing-based cryptography | 基于配对的密码学 |
+| parallel 1CCA security | 并行 1CCA 安全性 |
 | pairwise unpredictable function (PUF) | 两两不可预测函数 |
 | password | 口令 |
 | password manager | 密码管理器 |
@@ -244,6 +256,7 @@
 | predictor | 预测器 |
 | prefix-free encoding | 无前缀编码 |
 | preimage | 原像 |
+| pre-image | 原像 |
 | preprocessing attack | 预处理攻击 |
 | private set intersection (PSI) | 私有集合求交（PSI） |
 | probabilistic signature scheme (PSS) | 概率签名方案（PSS） |
@@ -252,6 +265,7 @@
 | proof | 证明 |
 | proof by reduction | 归约证明 |
 | proof idea | 证明思路 |
+| proof of knowledge | 知识证明 |
 | proof of possession | 持有证明 |
 | protocol | 协议 |
 | prover | 证明者 |
@@ -278,7 +292,9 @@
 | randomness extractor | 随机性提取器 |
 | rate | 速率 |
 | reduction | 归约 |
+| representation problem | 表示问题 |
 | revocable broadcast encryption | 可撤销广播加密 |
+| rewinding | 回绕 |
 | rogue-key attack | 恶意密钥攻击 |
 | round cipher | 轮密码 |
 | round function | 轮函数 |
@@ -289,6 +305,8 @@
 | S/KEY | S/KEY |
 | SAEP | SAEP（简化 OAEP 填充） |
 | salt | 盐 |
+| Schnorr identification protocol | Schnorr 身份识别协议 |
+| Schnorr signature scheme | Schnorr 签名方案 |
 | second factor | 第二因素 |
 | second preimage | 第二原像 |
 | secret key (sk) | 私钥 |
@@ -305,12 +323,15 @@
 | Shannon cipher | 香农密码 |
 | Shor's algorithm | Shor 算法 |
 | side-channel attack | 侧信道攻击 |
+| Sigma protocol | Sigma 协议 |
 | signature aggregation | 签名聚合 |
 | signature scheme | 签名方案 |
 | signcryption | 签名加密（signcryption） |
 | signing key | 签名密钥 |
 | slow hash function | 慢哈希函数 |
 | smooth projective hash function | 平滑投影哈希函数 |
+| special honest verifier zero knowledge (special HVZK) | 特殊诚实验证者零知识（特殊 HVZK） |
+| special soundness | 特殊可靠性 |
 | sponge construction | 海绵构造 |
 | square root time algorithm | 平方根时间算法 |
 | squeeze | 挤出 |
@@ -355,6 +376,9 @@
 | WEP (Wired Equivalent Privacy) | 有线等效保密（WEP） |
 | Winternitz one-time signature | Winternitz 一次性签名 |
 | witness | 证据 |
+| witness independence | 证据无关性 |
+| witness independent protocol | 证据无关协议 |
 | XEX | XEX |
 | XTS | XTS |
+| zero knowledge | 零知识 |
 |---|---|
