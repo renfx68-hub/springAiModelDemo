@@ -34,6 +34,7 @@
 | BLS signature | BLS 签名 |
 | BLS signature aggregation | BLS 签名聚合 |
 | broadcast authentication | 广播认证 |
+| Bulletproofs | Bulletproofs（压缩 Sigma 协议） |
 | capacity | 容量 |
 | Carter-Wegman MAC | Carter-Wegman MAC |
 | CBC mode | CBC 模式（密码分组链接模式） |
@@ -62,12 +63,14 @@
 | collision | 碰撞 |
 | collision resistance | 抗碰撞性 |
 | collision-resistant hash function | 抗碰撞哈希函数 |
+| commitment | 承诺 |
 | commitment scheme | 承诺方案 |
 | composite order group | 合数阶群 |
 | compression function | 压缩函数 |
 | computational cipher | 计算密码 |
 | computational indistinguishability | 计算不可区分性 |
 | computational UHF | 计算型 UHF |
+| computational zero knowledge (cZK) | 计算零知识（cZK） |
 | continued fraction | 连分数 |
 | conversation | 对话 |
 | corollary | 推论 |
@@ -124,6 +127,7 @@
 | fault injection attack | 故障注入攻击 |
 | Feistel network | 费斯妥网络 |
 | Fiat–Shamir heuristic | Fiat–Shamir 启发式方法 |
+| Fiat–Shamir transform | Fiat–Shamir 变换 |
 | fingerprint | 指纹 |
 | forger | 伪造者 |
 | forgery | 伪造 |
@@ -172,6 +176,7 @@
 | key stretching | 密钥拉伸 |
 | keystream | 密钥流 |
 | Lamport signature | Lamport 签名 |
+| language L_R | 语言 L_R |
 | leftover hash lemma | 剩余哈希引理 |
 | lemma | 引理 |
 | linear congruential generator (LCG) | 线性同余生成器 |
@@ -208,6 +213,8 @@
 | next-bit test | 下一位测试 |
 | NMAC | NMAC |
 | non-degenerate | 非退化 |
+| non-interactive proof system | 非交互式证明系统 |
+| non-interactive zero knowledge (NIZK) | 非交互式零知识（NIZK） |
 | non-uniform primes | 非均匀素数 |
 | nonce | 随机数（nonce） |
 | notes | 注记 |
@@ -267,6 +274,7 @@
 | proof idea | 证明思路 |
 | proof of knowledge | 知识证明 |
 | proof of possession | 持有证明 |
+| proof system | 证明系统 |
 | protocol | 协议 |
 | prover | 证明者 |
 | proxy re-encryption | 代理重加密 |
@@ -290,8 +298,10 @@
 | randomized counter mode | 随机化计数器模式 |
 | randomized encryption | 随机化加密 |
 | randomness extractor | 随机性提取器 |
+| range proof | 范围证明 |
 | rate | 速率 |
 | reduction | 归约 |
+| relation R | 关系 R |
 | representation problem | 表示问题 |
 | revocable broadcast encryption | 可撤销广播加密 |
 | rewinding | 回绕 |
@@ -328,8 +338,13 @@
 | signature scheme | 签名方案 |
 | signcryption | 签名加密（signcryption） |
 | signing key | 签名密钥 |
+| simulation sound ZK | 模拟可靠零知识 |
+| simulation soundness | 模拟可靠性 |
+| simulator | 模拟器 |
 | slow hash function | 慢哈希函数 |
 | smooth projective hash function | 平滑投影哈希函数 |
+| SNARK (succinct non-interactive zero-knowledge proof) | SNARK（简洁非交互式零知识证明） |
+| special computational HVZK (special cHVZK) | 特殊计算 HVZK（特殊 cHVZK） |
 | special honest verifier zero knowledge (special HVZK) | 特殊诚实验证者零知识（特殊 HVZK） |
 | special soundness | 特殊可靠性 |
 | sponge construction | 海绵构造 |
