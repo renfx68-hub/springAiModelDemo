@@ -2,6 +2,7 @@
 
 | 英文 | 中文 |
 |---|---|
+| 0-RTT (zero round trip data) | 0-RTT（零往返数据） |
 | accumulator | 累加器 |
 | accepting conversation | 可接受对话 |
 | active attack | 主动攻击 |
@@ -20,6 +21,7 @@
 | auction | 拍卖 |
 | authenticated data structure | 认证数据结构 |
 | authenticated encryption | 认证加密 |
+| authenticated key exchange (AKE) | 认证密钥交换（AKE） |
 | baby step/giant step (BSGS) | 小步大步法（BSGS） |
 | bilinear Diffie–Hellman (BDH) | 双线性 Diffie–Hellman（BDH） |
 | bilinear map | 双线性映射 |
@@ -42,6 +44,8 @@
 | CDH assumption | CDH 假设（计算 Diffie-Hellman 假设） |
 | certificate | 证书 |
 | certificate authority (CA) | 证书颁发机构（CA） |
+| certificate request | 证书请求 |
+| channel binding | 信道绑定 |
 | Chaum–Pedersen protocol | Chaum–Pedersen 协议 |
 | challenge | 挑战 |
 | challenge space | 挑战空间 |
@@ -57,6 +61,7 @@
 | ciphertext space | 密文空间 |
 | ciphertext stealing | 密文窃取 |
 | claim | 断言 |
+| client | 客户端 |
 | CMAC | CMAC |
 | co-CDH assumption | co-CDH 假设 |
 | coin flipping | 抛硬币 |
@@ -65,6 +70,7 @@
 | collision-resistant hash function | 抗碰撞哈希函数 |
 | commitment | 承诺 |
 | commitment scheme | 承诺方案 |
+| compatible (instances) | 兼容的（实例） |
 | composite order group | 合数阶群 |
 | compression function | 压缩函数 |
 | computational cipher | 计算密码 |
@@ -75,6 +81,7 @@
 | conversation | 对话 |
 | corollary | 推论 |
 | correctness | 正确性 |
+| corrupt user | 腐败用户 |
 | counter | 计数器 |
 | counter mode (CTR) | 计数器模式 |
 | credential | 凭证 |
@@ -86,6 +93,7 @@
 | decryption oracle | 解密预言机 |
 | delayed authentication | 延迟认证 |
 | DEM (data encapsulation mechanism) | 数据封装机制（DEM） |
+| deniability | 可否认性 |
 | DES (Data Encryption Standard) | 数据加密标准（DES） |
 | deterministic counter mode | 确定性计数器模式 |
 | dictionary attack | 字典攻击 |
@@ -96,15 +104,18 @@
 | distinguisher | 区分器 |
 | domain extension | 定义域扩展 |
 | eavesdropping | 窃听 |
+| eavesdropping identity protection | 窃听身份保护 |
 | ECBC | ECBC |
 | ECDH (elliptic curve Diffie–Hellman) | 椭圆曲线 Diffie–Hellman（ECDH） |
 | ECDSA (elliptic curve digital signature algorithm) | 椭圆曲线数字签名算法（ECDSA） |
 | Edwards curve | Edwards 曲线 |
+| effective session key | 有效会话密钥 |
 | ElGamal encryption | ElGamal 加密 |
 | elliptic curve | 椭圆曲线 |
 | elliptic curve discrete logarithm problem (ECDLP) | 椭圆曲线离散对数问题（ECDLP） |
 | elliptic curve method (ECM) | 椭圆曲线方法（ECM） |
 | embedding degree | 嵌入度 |
+| enclave | 安全区（enclave） |
 | encrypt-then-MAC | 先加密后 MAC（EtM） |
 | encrypt-then-prove | 先加密后证明 |
 | encrypted PRF | 加密 PRF |
@@ -121,6 +132,9 @@
 | existential forgery | 存在性伪造 |
 | existential unforgeability | 存在性不可伪造 |
 | expansion factor | 扩展因子 |
+| explicit key confirmation | 显式密钥确认 |
+| exported keys | 导出密钥 |
+| exporter master secret | 导出主密钥 |
 | extractor | 提取器 |
 | fair exchange | 公平交换 |
 | fault attack | 故障攻击 |
@@ -132,6 +146,7 @@
 | forger | 伪造者 |
 | forgery | 伪造 |
 | forward security | 前向安全 |
+| fresh (instance) | 新鲜的（实例） |
 | full domain hash (FDH) | 全域哈希（FDH） |
 | functional encryption | 函数加密 |
 | GCM (Galois/counter mode) | GCM（伽罗瓦/计数器模式） |
@@ -140,6 +155,7 @@
 | graded encoding | 分级编码 |
 | group key exchange | 组密钥交换 |
 | group law | 群律 |
+| hardware security module (HSM) | 硬件安全模块（HSM） |
 | hash chain | 哈希链 |
 | hash function | 哈希函数 |
 | hash proof system | 哈希证明系统 |
@@ -159,21 +175,30 @@
 | ideal permutation model | 理想置换模型 |
 | identification protocol | 身份识别协议 |
 | identity | 身份 |
+| identity misbinding attack | 身份错误绑定攻击 |
+| identity protection | 身份保护 |
+| implicit authentication | 隐式认证 |
 | independence | 独立性 |
 | indexed signature | 带索引的签名 |
 | information leakage | 信息泄露 |
 | information-theoretic security | 信息论安全 |
 | inner product functional encryption | 内积函数加密 |
 | interactive CDH (ICDH) assumption | 交互式 CDH（ICDH）假设 |
+| interactive squared CDH (I2CDH) assumption | 平方交互式 CDH（I²CDH）假设 |
 | iterated cipher | 迭代密码 |
 | KEM (key encapsulation mechanism) | 密钥封装机制（KEM） |
 | key | 密钥 |
+| key compromise impersonation (KCI) attack | 密钥泄露冒充（KCI）攻击 |
+| key confirmation | 密钥确认 |
 | key derivation function (KDF) | 密钥派生函数（KDF） |
+| key distribution center (KDC) | 密钥分发中心（KDC） |
 | key escrow | 密钥托管 |
 | key exchange | 密钥交换 |
 | key expansion | 密钥扩展 |
+| key exposure attack | 密钥暴露攻击 |
 | key space | 密钥空间 |
 | key stretching | 密钥拉伸 |
+| key update | 密钥更新 |
 | keystream | 密钥流 |
 | Lamport signature | Lamport 签名 |
 | language L_R | 语言 L_R |
@@ -183,6 +208,8 @@
 | linear feedback shift register (LFSR) | 线性反馈移位寄存器 |
 | little-endian | 小端序 |
 | login | 登录 |
+| long-term secret key | 长期私钥 |
+| loosely matching | 宽松匹配 |
 | low secret exponent | 低秘密指数 |
 | lower bound | 下界 |
 | Luby-Rackoff construction | Luby-Rackoff 构造 |
@@ -193,6 +220,7 @@
 | many-time key | 多时密钥 |
 | master public key | 主公钥 |
 | master secret key | 主私钥 |
+| matching conversations | 匹配对话 |
 | memory-hard hash function | 内存硬哈希函数 |
 | Merkle puzzles | Merkle 谜题 |
 | Merkle tree | Merkle 树 |
@@ -210,9 +238,11 @@
 | multi-query | 多查询 |
 | multilinear map | 多线性映射 |
 | negligible | 可忽略的 |
+| network communication log | 网络通信日志 |
 | next-bit test | 下一位测试 |
 | NMAC | NMAC |
 | non-degenerate | 非退化 |
+| non-interactive key exchange (NIKE) | 非交互密钥交换（NIKE） |
 | non-interactive proof system | 非交互式证明系统 |
 | non-interactive zero knowledge (NIZK) | 非交互式零知识（NIZK） |
 | non-uniform primes | 非均匀素数 |
@@ -222,8 +252,10 @@
 | OAEP+ | OAEP+（增强版 OAEP） |
 | oblivious PRF (OPRF) | 不经意伪随机函数（OPRF） |
 | oblivious transfer (OT) | 不经意传输（OT） |
+| offline dictionary attack | 离线字典攻击 |
 | Okamoto's identification protocol | Okamoto 身份识别协议 |
 | Okamoto's protocol for representations | Okamoto 表示协议 |
+| one-sided authentication | 单向认证 |
 | one-time key | 一次性密钥 |
 | one-time MAC | 一次性 MAC |
 | one-time pad (OTP) | 一次性密码本 |
@@ -233,6 +265,8 @@
 | one-way on d iterates | d 次迭代单向（定义 14.5） |
 | one-way trapdoor function | 单向陷门函数 |
 | onion routing | 洋葱路由 |
+| online dictionary attack | 在线字典攻击 |
+| online trusted third party | 在线可信第三方 |
 | online/offline signature | 在线/离线签名 |
 | opening | 打开（承诺值） |
 | oracle | 预言机 |
@@ -244,9 +278,15 @@
 | pairing-based cryptography | 基于配对的密码学 |
 | parallel 1CCA security | 并行 1CCA 安全性 |
 | pairwise unpredictable function (PUF) | 两两不可预测函数 |
+| partner function | 合作方函数 |
+| partner identity | 合作方身份 |
+| partnering | 配对（partnering） |
 | password | 口令 |
+| password authenticated key exchange (PAKE) | 口令认证密钥交换（PAKE） |
+| password file | 口令文件 |
 | password manager | 密码管理器 |
 | password reuse | 口令复用 |
+| perfect forward secrecy (PFS) | 完美前向保密（PFS） |
 | perfect security | 完美保密性 |
 | permutation | 置换 |
 | phishing | 钓鱼 |
@@ -264,6 +304,8 @@
 | prefix-free encoding | 无前缀编码 |
 | preimage | 原像 |
 | pre-image | 原像 |
+| pre-shared key (PSK) | 预共享密钥（PSK） |
+| pre-shared key handshake | 预共享密钥握手 |
 | preprocessing attack | 预处理攻击 |
 | private set intersection (PSI) | 私有集合求交（PSI） |
 | probabilistic signature scheme (PSS) | 概率签名方案（PSS） |
@@ -302,10 +344,12 @@
 | rate | 速率 |
 | reduction | 归约 |
 | relation R | 关系 R |
+| replay attack | 重放攻击 |
 | representation problem | 表示问题 |
 | revocable broadcast encryption | 可撤销广播加密 |
 | rewinding | 回绕 |
 | rogue-key attack | 恶意密钥攻击 |
+| role | 角色 |
 | round cipher | 轮密码 |
 | round function | 轮函数 |
 | round key | 轮密钥 |
@@ -314,6 +358,7 @@
 | RSA modulus | RSA 模数 |
 | S/KEY | S/KEY |
 | SAEP | SAEP（简化 OAEP 填充） |
+| safe (instance) | 安全的（实例） |
 | salt | 盐 |
 | Schnorr identification protocol | Schnorr 身份识别协议 |
 | Schnorr signature scheme | Schnorr 签名方案 |
@@ -326,6 +371,12 @@
 | seed | 种子 |
 | selective security | 选择性安全 |
 | semantic security | 语义安全 |
+| server | 服务器 |
+| server compromise | 服务器被攻陷 |
+| server name indication (SNI) | 服务器名称指示（SNI） |
+| session key | 会话密钥 |
+| session key establishment algorithm | 会话密钥建立算法 |
+| session resumption | 会话恢复 |
 | SHA-1 | SHA-1 |
 | SHA-256 | SHA-256 |
 | SHA-3 | SHA-3 |
@@ -354,9 +405,13 @@
 | state | 状态 |
 | stateless signature | 无状态签名 |
 | static Diffie–Hellman (SDH) | 静态 Diffie–Hellman（SDH） |
+| statically secure | 静态安全的 |
+| station to station (STS) protocol | 站对站（STS）协议 |
 | statistical indistinguishability | 统计不可区分性 |
 | stream cipher | 流密码 |
+| strong password | 强口令 |
 | strongly binding aggregate signature | 强绑定聚合签名 |
+| strongly unpredictable ciphertext | 强不可预测的密文 |
 | subset sum generator | 子集和生成器 |
 | substitution cipher | 替换密码 |
 | super-poly | 超多项式的 |
@@ -364,6 +419,7 @@
 | target collision resistance (TCR) | 目标抗碰撞性 |
 | TESLA | TESLA（广播认证协议） |
 | theorem | 定理 |
+| ticket | 票据 |
 | timing attack | 计时攻击 |
 | TLS | TLS |
 | torsion group | 挠群 |
@@ -373,6 +429,7 @@
 | trapdoor permutation | 陷门置换 |
 | tree construction | 树构造 |
 | treehash | treehash 算法（Merkle 树遍历） |
+| trusted third party (TTP) | 可信第三方（TTP） |
 | tweakable block cipher | 可调分组密码 |
 | two-key nest | 双密钥嵌套 |
 | two-time pad | 两次一密 |
@@ -381,19 +438,22 @@
 | union bound | 联合界 |
 | universal hash function (UHF) | 通用哈希函数（UHF） |
 | universal2 hash function | 二次通用哈希函数 |
+| user registration algorithm | 用户注册算法 |
 | variable length one-time pad | 变长一次性密码本 |
 | verifiable random function (VRF) | 可验证随机函数（VRF） |
 | verification | 验证 |
 | verification key | 验证密钥 |
 | verifier | 验证者 |
+| vulnerable (instance) | 脆弱的（实例） |
 | Waters hash | Waters 哈希 |
+| weak password | 弱口令 |
 | Weierstrass form | Weierstrass 形式 |
 | WEP (Wired Equivalent Privacy) | 有线等效保密（WEP） |
 | Winternitz one-time signature | Winternitz 一次性签名 |
 | witness | 证据 |
 | witness independence | 证据无关性 |
 | witness independent protocol | 证据无关协议 |
+| WPA3 | WPA3（Wi‑Fi 保护接入 3） |
 | XEX | XEX |
 | XTS | XTS |
 | zero knowledge | 零知识 |
-|---|---|
