@@ -3,6 +3,7 @@
 | 英文 | 中文 |
 |---|---|
 | accumulator | 累加器 |
+| active attack | 主动攻击 |
 | adaptive security | 自适应安全 |
 | advantage | 优势 |
 | adversary / attacker | 攻击者 |
@@ -40,6 +41,7 @@
 | certificate | 证书 |
 | certificate authority (CA) | 证书颁发机构（CA） |
 | challenge | 挑战 |
+| challenge-response protocol | 挑战-响应协议 |
 | chosen ciphertext attack (CCA) | 选择密文攻击 |
 | chosen ciphertext security (CCA security) | 选择密文安全性 |
 | chosen message attack | 选择消息攻击 |
@@ -68,6 +70,7 @@
 | correctness | 正确性 |
 | counter | 计数器 |
 | counter mode (CTR) | 计数器模式 |
+| credential | 凭证 |
 | cryptanalysis | 密码分析 |
 | d-CDH assumption | d-CDH 假设 |
 | data block | 数据块 |
@@ -78,8 +81,10 @@
 | DEM (data encapsulation mechanism) | 数据封装机制（DEM） |
 | DES (Data Encryption Standard) | 数据加密标准（DES） |
 | deterministic counter mode | 确定性计数器模式 |
+| dictionary attack | 字典攻击 |
 | digest | 摘要 |
 | digital signature | 数字签名 |
+| direct attack | 直接攻击 |
 | discrete logarithm | 离散对数 |
 | distinguisher | 区分器 |
 | domain extension | 定义域扩展 |
@@ -133,12 +138,14 @@
 | HKDF | HKDF |
 | HMAC | HMAC |
 | HORS / HORST | HORS / HORST（短 Lamport 签名及 Merkle 树变体） |
+| HOTP (HMAC-based one-time password) | HOTP（基于 HMAC 的一次性口令） |
 | hybrid argument | 混合论证 |
 | hybrid construction | 混合构造 |
 | hybrid encryption | 混合加密 |
 | IBE (identity-based encryption) | 基于身份的加密（IBE） |
 | ideal cipher model | 理想密码模型 |
 | ideal permutation model | 理想置换模型 |
+| identification protocol | 身份识别协议 |
 | identity | 身份 |
 | independence | 独立性 |
 | indexed signature | 带索引的签名 |
@@ -154,6 +161,7 @@
 | key exchange | 密钥交换 |
 | key expansion | 密钥扩展 |
 | key space | 密钥空间 |
+| key stretching | 密钥拉伸 |
 | keystream | 密钥流 |
 | Lamport signature | Lamport 签名 |
 | leftover hash lemma | 剩余哈希引理 |
@@ -161,6 +169,7 @@
 | linear congruential generator (LCG) | 线性同余生成器 |
 | linear feedback shift register (LFSR) | 线性反馈移位寄存器 |
 | little-endian | 小端序 |
+| login | 登录 |
 | low secret exponent | 低秘密指数 |
 | lower bound | 下界 |
 | Luby-Rackoff construction | Luby-Rackoff 构造 |
@@ -171,6 +180,7 @@
 | many-time key | 多时密钥 |
 | master public key | 主公钥 |
 | master secret key | 主私钥 |
+| memory-hard hash function | 内存硬哈希函数 |
 | Merkle puzzles | Merkle 谜题 |
 | Merkle tree | Merkle 树 |
 | Merkle-Damgård construction | Merkle-Damgård 构造 |
@@ -199,6 +209,7 @@
 | one-time key | 一次性密钥 |
 | one-time MAC | 一次性 MAC |
 | one-time pad (OTP) | 一次性密码本 |
+| one-time password (OTP) | 一次性口令（OTP） |
 | one-time signature | 一次性签名 |
 | one-way function | 单向函数 |
 | one-way on d iterates | d 次迭代单向（定义 14.5） |
@@ -214,8 +225,12 @@
 | pairing | 配对 |
 | pairing-based cryptography | 基于配对的密码学 |
 | pairwise unpredictable function (PUF) | 两两不可预测函数 |
+| password | 口令 |
+| password manager | 密码管理器 |
+| password reuse | 口令复用 |
 | perfect security | 完美保密性 |
 | permutation | 置换 |
+| phishing | 钓鱼 |
 | PIR (private information retrieval) | 私有信息检索（PIR） |
 | PKCS1 | PKCS1（RSA 密码学标准 #1） |
 | plaintext | 明文 |
@@ -239,17 +254,20 @@
 | proof idea | 证明思路 |
 | proof of possession | 持有证明 |
 | protocol | 协议 |
+| prover | 证明者 |
 | proxy re-encryption | 代理重加密 |
 | pseudorandom function (PRF) | 伪随机函数 |
 | pseudorandom generator (PRG) | 伪随机生成器 |
 | pseudorandom permutation (PRP) | 伪随机置换 |
 | public key | 公钥 |
 | public key infrastructure (PKI) | 公钥基础设施（PKI） |
+| public salt | 公开盐 |
 | public-key encryption | 公钥加密 |
 | q-time signature | q 次签名 |
 | quantum attack | 量子攻击 |
 | quantum computer | 量子计算机 |
 | qubit | 量子比特 |
+| rainbow table | 彩虹表 |
 | random function | 真随机函数 |
 | random oracle model | 随机预言机模型 |
 | random permutation | 随机置换 |
@@ -268,10 +286,14 @@
 | RSA assumption | RSA 假设 |
 | RSA challenge numbers | RSA 挑战数 |
 | RSA modulus | RSA 模数 |
+| S/KEY | S/KEY |
 | SAEP | SAEP（简化 OAEP 填充） |
 | salt | 盐 |
+| second factor | 第二因素 |
 | second preimage | 第二原像 |
 | secret key (sk) | 私钥 |
+| secret salt | 秘密盐 |
+| security question | 安全问题 |
 | security twist | 安全转折 |
 | seed | 种子 |
 | selective security | 选择性安全 |
@@ -287,6 +309,7 @@
 | signature scheme | 签名方案 |
 | signcryption | 签名加密（signcryption） |
 | signing key | 签名密钥 |
+| slow hash function | 慢哈希函数 |
 | smooth projective hash function | 平滑投影哈希函数 |
 | sponge construction | 海绵构造 |
 | square root time algorithm | 平方根时间算法 |
@@ -308,6 +331,7 @@
 | timing attack | 计时攻击 |
 | TLS | TLS |
 | torsion group | 挠群 |
+| TOTP (time-based one-time password) | TOTP（基于时间的一次性口令） |
 | transcript | 抄本 |
 | trapdoor function | 陷门函数 |
 | trapdoor permutation | 陷门置换 |
